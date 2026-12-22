@@ -1,0 +1,44 @@
+using System.Collections.Generic;
+using Colossal;
+
+namespace ImminentDomain
+{
+    // Display text for es-ES.
+    public class LocaleES : IDictionarySource
+    {
+        private readonly Setting m_Setting;
+
+        // Takes the settings whose text ids the entries are keyed by.
+        public LocaleES(Setting setting)
+        {
+            m_Setting = setting;
+        }
+
+        // Lists every text id with its translation.
+        public IEnumerable<KeyValuePair<string, string>> ReadEntries(IList<IDictionaryEntryError> errors, Dictionary<string, int> indexCounts)
+        {
+            return new Dictionary<string, string>
+            {
+                { m_Setting.GetSettingsLocaleID(), "Imminent Domain" },
+                { m_Setting.GetBindingMapLocaleID(), "Imminent Domain" },
+                { m_Setting.GetOptionTabLocaleID(Setting.kTabGeneral), "General" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionBulldozing), "Demolición" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Modo predeterminado" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Cómo adquiere la excavadora los edificios privados si no mantienes pulsada la tecla del otro modo.\n\n**Valor de mercado**: paga a los propietarios lo que vale la propiedad.\n\n**Expropiación**: paga una pequeña tarifa fija, pero disgusta a toda la ciudad." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Mantener para el otro modo" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Mantén pulsada esta tecla al demoler para usar el modo que no es el predeterminado." },
+                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Mantener para el otro modo" },
+
+                { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "Valor de mercado" },
+                { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "Expropiación" },
+            };
+        }
+
+        // Nothing to release.
+        public void Unload()
+        {
+        }
+    }
+}

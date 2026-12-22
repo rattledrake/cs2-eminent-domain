@@ -1,0 +1,44 @@
+using System.Collections.Generic;
+using Colossal;
+
+namespace ImminentDomain
+{
+    // Display text for ja-JP.
+    public class LocaleJA : IDictionarySource
+    {
+        private readonly Setting m_Setting;
+
+        // Takes the settings whose text ids the entries are keyed by.
+        public LocaleJA(Setting setting)
+        {
+            m_Setting = setting;
+        }
+
+        // Lists every text id with its translation.
+        public IEnumerable<KeyValuePair<string, string>> ReadEntries(IList<IDictionaryEntryError> errors, Dictionary<string, int> indexCounts)
+        {
+            return new Dictionary<string, string>
+            {
+                { m_Setting.GetSettingsLocaleID(), "Imminent Domain" },
+                { m_Setting.GetBindingMapLocaleID(), "Imminent Domain" },
+                { m_Setting.GetOptionTabLocaleID(Setting.kTabGeneral), "一般" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionBulldozing), "撤去" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "既定のモード" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "もう一方のモードのキーを押していないときに、民間の建物を取得する方法です。\n\n**市場価格**：所有者に物件の価値に見合う金額を支払います。\n\n**強制収用**：少額の定額料金で済みますが、都市全体の不満を招きます。" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "押している間、別モード" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "撤去中にこのキーを押し続けると、既定ではないほうのモードを使用します。" },
+                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "押している間、別モード" },
+
+                { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "市場価格" },
+                { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "強制収用" },
+            };
+        }
+
+        // Nothing to release.
+        public void Unload()
+        {
+        }
+    }
+}

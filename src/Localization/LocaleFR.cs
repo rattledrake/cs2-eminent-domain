@@ -1,0 +1,44 @@
+using System.Collections.Generic;
+using Colossal;
+
+namespace ImminentDomain
+{
+    // Display text for fr-FR.
+    public class LocaleFR : IDictionarySource
+    {
+        private readonly Setting m_Setting;
+
+        // Takes the settings whose text ids the entries are keyed by.
+        public LocaleFR(Setting setting)
+        {
+            m_Setting = setting;
+        }
+
+        // Lists every text id with its translation.
+        public IEnumerable<KeyValuePair<string, string>> ReadEntries(IList<IDictionaryEntryError> errors, Dictionary<string, int> indexCounts)
+        {
+            return new Dictionary<string, string>
+            {
+                { m_Setting.GetSettingsLocaleID(), "Imminent Domain" },
+                { m_Setting.GetBindingMapLocaleID(), "Imminent Domain" },
+                { m_Setting.GetOptionTabLocaleID(Setting.kTabGeneral), "Général" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionBulldozing), "Démolition" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Mode par défaut" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Comment le bulldozer acquiert les bâtiments privés tant que vous ne maintenez pas la touche de l'autre mode.\n\n**Valeur du marché** : payez aux propriétaires ce que vaut le bien.\n\n**Expropriation** : payez un petit forfait, mais mécontentez toute la ville." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Maintenir pour l'autre mode" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Maintenez cette touche pendant la démolition pour utiliser le mode qui n'est pas celui par défaut." },
+                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Maintenir pour l'autre mode" },
+
+                { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "Valeur du marché" },
+                { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "Expropriation" },
+            };
+        }
+
+        // Nothing to release.
+        public void Unload()
+        {
+        }
+    }
+}

@@ -1,0 +1,44 @@
+using System.Collections.Generic;
+using Colossal;
+
+namespace ImminentDomain
+{
+    // Display text for pl-PL.
+    public class LocalePL : IDictionarySource
+    {
+        private readonly Setting m_Setting;
+
+        // Takes the settings whose text ids the entries are keyed by.
+        public LocalePL(Setting setting)
+        {
+            m_Setting = setting;
+        }
+
+        // Lists every text id with its translation.
+        public IEnumerable<KeyValuePair<string, string>> ReadEntries(IList<IDictionaryEntryError> errors, Dictionary<string, int> indexCounts)
+        {
+            return new Dictionary<string, string>
+            {
+                { m_Setting.GetSettingsLocaleID(), "Imminent Domain" },
+                { m_Setting.GetBindingMapLocaleID(), "Imminent Domain" },
+                { m_Setting.GetOptionTabLocaleID(Setting.kTabGeneral), "Ogólne" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionBulldozing), "Wyburzanie" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Tryb domyślny" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Jak buldożer przejmuje prywatne budynki, gdy nie przytrzymujesz klawisza drugiego trybu.\n\n**Wartość rynkowa**: zapłać właścicielom tyle, ile warta jest nieruchomość.\n\n**Wywłaszczenie**: zapłać niewielką stałą opłatę, ale rozgniewaj całe miasto." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Przytrzymaj, aby użyć drugiego trybu" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Przytrzymaj ten klawisz podczas wyburzania, aby użyć trybu innego niż domyślny." },
+                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Przytrzymaj, aby użyć drugiego trybu" },
+
+                { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "Wartość rynkowa" },
+                { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "Wywłaszczenie" },
+            };
+        }
+
+        // Nothing to release.
+        public void Unload()
+        {
+        }
+    }
+}

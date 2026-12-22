@@ -1,0 +1,44 @@
+using System.Collections.Generic;
+using Colossal;
+
+namespace ImminentDomain
+{
+    // Display text for ko-KR.
+    public class LocaleKO : IDictionarySource
+    {
+        private readonly Setting m_Setting;
+
+        // Takes the settings whose text ids the entries are keyed by.
+        public LocaleKO(Setting setting)
+        {
+            m_Setting = setting;
+        }
+
+        // Lists every text id with its translation.
+        public IEnumerable<KeyValuePair<string, string>> ReadEntries(IList<IDictionaryEntryError> errors, Dictionary<string, int> indexCounts)
+        {
+            return new Dictionary<string, string>
+            {
+                { m_Setting.GetSettingsLocaleID(), "Imminent Domain" },
+                { m_Setting.GetBindingMapLocaleID(), "Imminent Domain" },
+                { m_Setting.GetOptionTabLocaleID(Setting.kTabGeneral), "일반" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionBulldozing), "철거" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "기본 모드" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "다른 모드 키를 누르고 있지 않을 때 민간 건물을 취득하는 방식입니다.\n\n**시장 가격**: 소유주에게 부동산의 가치만큼 지불합니다.\n\n**강제 수용**: 적은 고정 비용만 지불하지만 도시 전체의 불만을 삽니다." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "누르고 있으면 다른 모드" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "철거할 때 이 키를 누르고 있으면 기본이 아닌 모드를 사용합니다." },
+                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "누르고 있으면 다른 모드" },
+
+                { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "시장 가격" },
+                { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "강제 수용" },
+            };
+        }
+
+        // Nothing to release.
+        public void Unload()
+        {
+        }
+    }
+}
