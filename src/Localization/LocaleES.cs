@@ -31,6 +31,12 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Mantén pulsada esta tecla al demoler para usar el modo que no es el predeterminado." },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Mantener para el otro modo" },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Precio a valor de mercado" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Ajusta el coste del modo Valor de mercado. Al 100 %, pagas un año de alquiler multiplicado por el nivel del edificio." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Tarifa de expropiación" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "La tarifa fija por cada edificio que expropias, sea cual sea su valor." },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "Valor de mercado" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "Expropiación" },
             };

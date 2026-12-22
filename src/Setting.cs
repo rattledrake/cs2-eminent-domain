@@ -2,6 +2,7 @@ using Colossal.IO.AssetDatabase;
 using Game.Input;
 using Game.Modding;
 using Game.Settings;
+using Game.UI;
 
 namespace ImminentDomain
 {
@@ -22,6 +23,12 @@ namespace ImminentDomain
         // Fair Market has no lasting effect on the city, so it is the safer mode to start with.
         public const BulldozeMode kDefaultMode = BulldozeMode.FairMarket;
 
+        // Charges exactly what the property is valued at.
+        public const int kDefaultFairMarketPricePercent = 100;
+
+        // Cheap next to the fair market price of most buildings.
+        public const int kDefaultImminentDomainFee = 10000;
+
         // Creates the settings with their shipped defaults.
         public Setting(IMod mod) : base(mod)
         {
@@ -32,6 +39,8 @@ namespace ImminentDomain
         public override void SetDefaults()
         {
             DefaultMode = kDefaultMode;
+            FairMarketPricePercent = kDefaultFairMarketPricePercent;
+            ImminentDomainFee = kDefaultImminentDomainFee;
         }
 
         // The mode the bulldozer uses while the swap key is not held.
@@ -42,5 +51,15 @@ namespace ImminentDomain
         [SettingsUIKeyboardBinding(BindingKeyboard.N, kSwapModeAction)]
         [SettingsUISection(kTabGeneral, kSectionBulldozing)]
         public ProxyBinding SwapModeKey { get; set; }
+
+        // Scales the Fair Market price of every building.
+        [SettingsUISlider(min = 5, max = 200, step = 5, unit = Unit.kPercentage)]
+        [SettingsUISection(kTabGeneral, kSectionBulldozing)]
+        public int FairMarketPricePercent { get; set; }
+
+        // What Imminent Domain costs for each building, whatever it is worth.
+        [SettingsUISlider(min = 0, max = 100000, step = 1000, unit = Unit.kMoney)]
+        [SettingsUISection(kTabGeneral, kSectionBulldozing)]
+        public int ImminentDomainFee { get; set; }
     }
 }

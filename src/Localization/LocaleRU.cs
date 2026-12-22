@@ -31,6 +31,12 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Удерживайте эту клавишу при сносе, чтобы использовать режим, отличный от выбранного по умолчанию." },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Удерживать для другого режима" },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Цена по рыночной стоимости" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Изменяет стоимость в режиме «Рыночная цена». При 100% вы платите годовую арендную плату, умноженную на уровень здания." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Плата за принудительное изъятие" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Фиксированная плата за каждое изъятое здание независимо от его стоимости." },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "Рыночная цена" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "Принудительное изъятие" },
             };

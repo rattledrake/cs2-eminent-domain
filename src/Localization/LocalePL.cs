@@ -31,6 +31,12 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Przytrzymaj ten klawisz podczas wyburzania, aby użyć trybu innego niż domyślny." },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Przytrzymaj, aby użyć drugiego trybu" },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Cena według wartości rynkowej" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Skaluje koszt trybu Wartość rynkowa. Przy 100% płacisz roczny czynsz pomnożony przez poziom budynku." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Opłata za wywłaszczenie" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Stała opłata za każdy wywłaszczony budynek, niezależnie od jego wartości." },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "Wartość rynkowa" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "Wywłaszczenie" },
             };

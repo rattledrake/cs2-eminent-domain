@@ -11,7 +11,7 @@ namespace ImminentDomain
     // Shows the active mode at the cursor while the bulldozer points at a private building.
     public partial class BulldozeModeTooltipSystem : TooltipSystemBase
     {
-        private const string kFairMarketIcon = "Media/Game/Icons/Money.svg";
+        private const string kFairMarketIcon = "Media/Game/Icons/Happy.svg";
         private const string kImminentDomainIcon = "Media/Game/Icons/Sad.svg";
 
         private BulldozeModeSystem m_BulldozeModeSystem;
@@ -50,8 +50,7 @@ namespace ImminentDomain
             using NativeArray<Temp> previews = m_PreviewQuery.ToComponentDataArray<Temp>(Allocator.Temp);
             foreach (Temp preview in previews)
             {
-                bool isDemolition = (preview.m_Flags & TempFlags.Delete) != 0 && (preview.m_Flags & TempFlags.Cancel) == 0;
-                if (isDemolition && PrivateProperty.IsPrivate(EntityManager, preview.m_Original))
+                if (PrivateProperty.IsBeingBulldozed(EntityManager, preview))
                 {
                     return true;
                 }

@@ -31,6 +31,12 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "铲平建筑时按住此键，即可使用非默认的模式。" },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "按住以使用另一模式" },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "市场价比例" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "调整市场价模式的费用。设为100%时，需支付一年租金乘以建筑等级的金额。" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "强制征收费用" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "每征收一栋建筑所支付的固定费用，与其价值无关。" },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "市场价" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "强制征收" },
             };

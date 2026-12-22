@@ -31,6 +31,12 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "撤去中にこのキーを押し続けると、既定ではないほうのモードを使用します。" },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "押している間、別モード" },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "市場価格の倍率" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "市場価格モードの費用を調整します。100%の場合、1年分の賃料に建物のレベルを掛けた金額を支払います。" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "強制収用の料金" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "強制収用する建物1棟ごとの定額料金です。建物の価値は影響しません。" },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "市場価格" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "強制収用" },
             };

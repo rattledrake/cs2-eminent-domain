@@ -5,6 +5,7 @@ using Colossal.Logging;
 using Game;
 using Game.Modding;
 using Game.SceneFlow;
+using Game.Tools;
 
 namespace ImminentDomain
 {
@@ -32,6 +33,7 @@ namespace ImminentDomain
             AssetDatabase.global.LoadSettings(nameof(ImminentDomain), Settings, new Setting(this));
 
             updateSystem.UpdateAt<BulldozeModeSystem>(SystemUpdatePhase.ToolUpdate);
+            updateSystem.UpdateBefore<BulldozeCostSystem, ValidationSystem>(SystemUpdatePhase.ModificationEnd);
             updateSystem.UpdateAt<BulldozeModeTooltipSystem>(SystemUpdatePhase.UITooltip);
         }
 

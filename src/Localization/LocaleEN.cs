@@ -31,6 +31,12 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Hold this key while bulldozing to use the mode that is not your default." },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Hold for other mode" },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Fair Market price" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Scales what Fair Market costs. At 100%, you pay one year of rent multiplied by the building level." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Imminent Domain fee" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "The flat fee for each building you take with Imminent Domain, whatever it is worth." },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "Fair Market" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "Imminent Domain" },
             };

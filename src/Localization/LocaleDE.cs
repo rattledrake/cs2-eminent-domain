@@ -31,6 +31,12 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Halte diese Taste beim Planieren, um den Modus zu verwenden, der nicht dein Standard ist." },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Für anderen Modus halten" },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Preis bei Marktwert" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Skaliert die Kosten für den Modus „Marktwert“. Bei 100 % zahlst du eine Jahresmiete multipliziert mit der Gebäudestufe." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Gebühr bei Enteignung" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Die Pauschale für jedes Gebäude, das du enteignest, unabhängig von seinem Wert." },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "Marktwert" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "Enteignung" },
             };

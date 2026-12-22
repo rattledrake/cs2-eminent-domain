@@ -1,6 +1,7 @@
 using Game.Buildings;
 using Game.Common;
 using Game.Prefabs;
+using Game.Tools;
 using Unity.Entities;
 
 namespace ImminentDomain
@@ -26,6 +27,15 @@ namespace ImminentDomain
                 || entityManager.HasComponent<Destroyed>(building);
 
             return isZoned && !isPartOfAnother && !isOutOfUse;
+        }
+
+        // Whether a tool preview shows a private building about to be demolished.
+        public static bool IsBeingBulldozed(EntityManager entityManager, Temp preview)
+        {
+            bool isDemolition = (preview.m_Flags & TempFlags.Delete) != 0
+                && (preview.m_Flags & TempFlags.Cancel) == 0;
+
+            return isDemolition && IsPrivate(entityManager, preview.m_Original);
         }
     }
 }

@@ -2,7 +2,7 @@
 
 A Cities: Skylines II mod that puts a price on bulldozing private buildings.
 
-- **Fair Market**: pay one year of rent multiplied by the land value. Nobody gets upset.
+- **Fair Market**: pay one year of rent multiplied by the building level. Nobody gets upset.
 - **Imminent Domain**: pay a flat fee, and the whole city is unhappy for a while.
 
 The bulldozer uses your default mode; hold a key to use the other. Both are set in Options.
