@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Wraps the mod's build (dotnet), which lives on the Windows side and has to
+# run through cmd.exe from WSL.
+#
+# Usage: ./build [-n] [-r]
+#   -n     Build without deploying to the game's Mods folder.
+#   -r     Build with `-c Release`, for locally testing release builds.
+#
+# Whenever a deploy happens (i.e. -n wasn't passed), the script verifies
+# afterwards that the DLL landed in the game's Mods folder.
+set -euo pipefail
+
+NO_DEPLOY=0
+CONFIG=""
+
+for arg in "$@"; do
+    case "$arg" in
+        -n) NO_DEPLOY=1 ;;
+        -r) CONFIG="-c Release" ;;
+        *) echo "Usage: $0 [-n] [-r]" >&2; exit 1 ;;
+    esac
+done
+
+cd "$(dirname "${BASH_SOURCE[0]}")"
+
+PROPS=""
+if [[ "$NO_DEPLOY" -eq 1 ]]; then
+    PROPS="-p:SkipDeploy=true"
+fi
+
+echo "==> Building (no deploy: $NO_DEPLOY${CONFIG:+, release})"
+cmd.exe /c "dotnet build $CONFIG $PROPS"
+
+if [[ "$NO_DEPLOY" -eq 0 ]]; then
+    echo "==> Verifying deploy output"
+    mods_path_win="$(cmd.exe /c "echo %CSII_LOCALMODSPATH%" 2>/dev/null | tr -d '\r\n')"
+    deployed_dll="$(wslpath -u "$mods_path_win")/imminent-domain/imminent-domain.dll"
+    if [[ ! -f "$deployed_dll" ]]; then
+        echo "Deploy verification failed - missing: $deployed_dll" >&2
+        exit 1
+    fi
+    echo "Deploy verified: $deployed_dll"
+fi

@@ -1,0 +1,11 @@
+.claude/
+
+.idea/
+
+bin/
+obj/
+Library/
+
+**/node_modules
+
+.tools-scratch
