@@ -13,7 +13,7 @@ namespace ImminentDomain
         // Keeps the price of several buildings together well within the range of an int.
         private const double kMaxPrice = 500_000_000;
 
-        // One year of rent multiplied by the building's level.
+        // One year of rent for every unit, or of the building's upkeep when it has no rent.
         public static int GetFairMarketPrice(
             EntityManager entityManager,
             Entity building,
@@ -21,52 +21,41 @@ namespace ImminentDomain
             int daysPerYear)
         {
             Entity prefab = entityManager.GetComponentData<PrefabRef>(building).m_Prefab;
-            int level = entityManager.GetComponentData<SpawnableBuildingData>(prefab).m_Level;
-            double yearlyRent = (double)GetDailyRent(entityManager, building, prefab, economy) * daysPerYear;
+            int dailyRent = 0;
 
-            return (int)Math.Min(kMaxPrice, yearlyRent * level);
+            bool canHaveRent = entityManager.HasComponent<BuildingPropertyData>(prefab)
+                && entityManager.HasComponent<BuildingData>(prefab);
+            if (canHaveRent)
+            {
+                dailyRent = GetDailyRent(entityManager, building, prefab, economy);
+            }
+
+            bool shouldUseUpkeep = dailyRent <= 0 && entityManager.HasComponent<ConsumptionData>(prefab);
+            if (shouldUseUpkeep)
+            {
+                dailyRent = entityManager.GetComponentData<ConsumptionData>(prefab).m_Upkeep;
+            }
+
+            return (int)Math.Min(kMaxPrice, (double)dailyRent * daysPerYear);
         }
 
-        // Rent for every unit, let or not, or the building's upkeep when it has no rent.
+        // Rent for every home or business, let or not.
         private static int GetDailyRent(
             EntityManager entityManager,
             Entity building,
             Entity prefab,
             EconomyParameterData economy)
         {
-            int rent = 0;
-
-            bool canHaveRent = entityManager.HasComponent<BuildingPropertyData>(prefab)
-                && entityManager.HasComponent<BuildingData>(prefab);
-            if (canHaveRent)
-            {
-                BuildingPropertyData property = entityManager.GetComponentData<BuildingPropertyData>(prefab);
-                float landValue = GetLandValue(entityManager, building);
-
-                rent = property.CountProperties() * GetDailyRentPerUnit(entityManager, prefab, property, landValue, economy);
-            }
-
-            bool shouldUseUpkeep = rent <= 0 && entityManager.HasComponent<ConsumptionData>(prefab);
-
-            return shouldUseUpkeep ? entityManager.GetComponentData<ConsumptionData>(prefab).m_Upkeep : rent;
-        }
-
-        // The asking rent for one home or business, let or not.
-        private static int GetDailyRentPerUnit(
-            EntityManager entityManager,
-            Entity prefab,
-            BuildingPropertyData property,
-            float landValue,
-            EconomyParameterData economy)
-        {
-            if (property.CountProperties() <= 0)
-            {
-                return 0;
-            }
-
+            BuildingPropertyData property = entityManager.GetComponentData<BuildingPropertyData>(prefab);
             BuildingData buildingData = entityManager.GetComponentData<BuildingData>(prefab);
             SpawnableBuildingData spawnable = entityManager.GetComponentData<SpawnableBuildingData>(prefab);
             Entity zone = spawnable.m_ZonePrefab;
+
+            int units = property.CountProperties();
+            if (units <= 0)
+            {
+                return 0;
+            }
 
             AreaType areaType = entityManager.HasComponent<ZoneData>(zone)
                 ? entityManager.GetComponentData<ZoneData>(zone).m_AreaType
@@ -74,14 +63,16 @@ namespace ImminentDomain
             bool ignoresLandValue = entityManager.HasComponent<ZonePropertiesData>(zone)
                 && entityManager.GetComponentData<ZonePropertiesData>(zone).m_IgnoreLandValue;
 
-            return PropertyUtils.GetRentPricePerRenter(
+            int rentPerUnit = PropertyUtils.GetRentPricePerRenter(
                 property,
                 spawnable.m_Level,
                 buildingData.m_LotSize.x * buildingData.m_LotSize.y,
-                landValue,
+                GetLandValue(entityManager, building),
                 areaType,
                 ref economy,
                 ignoresLandValue);
+
+            return units * rentPerUnit;
         }
 
         // Land value belongs to the road a building is connected to.

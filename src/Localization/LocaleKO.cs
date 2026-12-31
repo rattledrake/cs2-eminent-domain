@@ -27,7 +27,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionControls), "조작" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionFairMarket), "시장 가격" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionImminentDomain), "강제 수용" },
-                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionVersion), "버전" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionDebug), "디버그" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.EnableMod)), "모드 활성화" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**활성화**: 민간 건물 철거 비용과 도시의 반응을 모드가 정합니다.\n\n**비활성화**: 철거가 기본 게임과 같이 작동합니다." },
@@ -46,7 +46,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "강제 수용으로 도시 전체가 한 번에 잃을 수 있는 최대 행복입니다." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "가격 배율" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "도시의 불만을 사지 않고 건물을 취득하기 위해 소유주에게 지불하는 금액을 조정합니다.\n\n100%일 때 1년 치 임대료에 건물 레벨을 곱한 금액을 지불합니다." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "도시의 불만을 사지 않고 건물을 취득하기 위해 소유주에게 지불하는 금액을 조정합니다.\n\n100%일 때 1년 치 임대료를 지불합니다." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "고정 비용" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "강제 수용하는 건물마다 지불하는 금액입니다." },
@@ -54,6 +54,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "시민 행복 페널티" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "강제 수용하는 건물마다 도시 전체가 잃는 행복입니다. 감소량은 게임 내 한 달이 지날 때마다 절반으로 줄어듭니다." },
                 { Setting.kAngerFactorLocaleID, "강제 수용 시행" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ShowPriceBreakdown)), "가격 내역 표시" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ShowPriceBreakdown)), "**활성화**: 시장 가격으로 철거할 때 가격이 어떻게 계산되는지도 커서에 표시되어, 건물이 비싼 이유를 확인할 수 있습니다.\n\n**비활성화**: 가격만 표시됩니다." },
+                { PriceBreakdownTooltipSystem.kBreakdownLocaleID, "연간 임대료: {YEARLY_RENT}\n가격 배율: {PRICE_SCALE}" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "버전" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "설치된 모드의 버전입니다.\n\n버그를 신고할 때 이 정보를 포함해 주세요." },

@@ -38,6 +38,7 @@ namespace ImminentDomain
             updateSystem.UpdateBefore<TakenBuildingSystem, ToolApplySystem>(SystemUpdatePhase.ApplyTool);
             updateSystem.UpdateAfter<PublicAngerSystem, CityModifierUpdateSystem>(SystemUpdatePhase.GameSimulation);
             updateSystem.UpdateAt<BulldozeModeTooltipSystem>(SystemUpdatePhase.UITooltip);
+            updateSystem.UpdateAfter<PriceBreakdownTooltipSystem, BulldozeModeTooltipSystem>(SystemUpdatePhase.UITooltip);
         }
 
         // Called when the game shuts down or unloads the mod.

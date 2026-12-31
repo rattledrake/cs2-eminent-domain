@@ -9,8 +9,8 @@ namespace ImminentDomain
     // The mod's page in the options menu.
     [FileLocation(nameof(ImminentDomain))]
     [SettingsUIKeyboardAction(kSwapModeAction)]
-    [SettingsUIGroupOrder(kSectionDefault, kSectionControls, kSectionFairMarket, kSectionImminentDomain, kSectionVersion)]
-    [SettingsUIShowGroupName(kSectionControls, kSectionFairMarket, kSectionImminentDomain)]
+    [SettingsUIGroupOrder(kSectionDefault, kSectionControls, kSectionFairMarket, kSectionImminentDomain, kSectionDebug)]
+    [SettingsUIShowGroupName(kSectionControls, kSectionFairMarket, kSectionImminentDomain, kSectionDebug)]
     public class Setting : ModSetting
     {
         public const string kTabGeneral = "General";
@@ -20,7 +20,7 @@ namespace ImminentDomain
         public const string kSectionControls = "Controls";
         public const string kSectionFairMarket = "Fair Market";
         public const string kSectionImminentDomain = "Imminent Domain";
-        public const string kSectionVersion = "Version";
+        public const string kSectionDebug = "DebugSection";
 
         // Names the input action that is held to use the other mode.
         public const string kSwapModeAction = "SwapMode";
@@ -33,6 +33,9 @@ namespace ImminentDomain
 
         // Fair Market has no lasting effect on the city, so it is the safer mode to start with.
         public const BulldozeMode kDefaultMode = BulldozeMode.FairMarket;
+
+        // Off, since most players only need the price itself.
+        public const bool kDefaultShowPriceBreakdown = false;
 
         // Charges exactly what the property is valued at.
         public const int kDefaultFairMarketPricePercent = 100;
@@ -60,6 +63,7 @@ namespace ImminentDomain
         {
             EnableMod = kDefaultEnableMod;
             DefaultMode = kDefaultMode;
+            ShowPriceBreakdown = kDefaultShowPriceBreakdown;
             FairMarketPricePercent = kDefaultFairMarketPricePercent;
             ImminentDomainFee = kDefaultImminentDomainFee;
             ImminentDomainPenalty = kDefaultImminentDomainPenalty;
@@ -79,12 +83,16 @@ namespace ImminentDomain
         [SettingsUISection(kTabGeneral, kSectionControls)]
         public ProxyBinding SwapModeKey { get; set; }
 
+        // Whether bulldozing at Fair Market price also shows how the price is worked out.
+        [SettingsUISection(kTabGeneral, kSectionDebug)]
+        public bool ShowPriceBreakdown { get; set; }
+
         // Read-only, so players can confirm which build they're on when reporting issues.
-        [SettingsUISection(kTabGeneral, kSectionVersion)]
+        [SettingsUISection(kTabGeneral, kSectionDebug)]
         public string ModVersion => Mod.Version;
 
         // Read-only, so players can tell a shipped Release build apart from a Debug one.
-        [SettingsUISection(kTabGeneral, kSectionVersion)]
+        [SettingsUISection(kTabGeneral, kSectionDebug)]
         public string ReleaseChannel =>
 #if DEBUG
             "Debug";

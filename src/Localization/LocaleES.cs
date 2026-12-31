@@ -27,7 +27,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionControls), "Controles" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionFairMarket), "Valor de mercado" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionImminentDomain), "Expropiación" },
-                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionVersion), "Versión" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionDebug), "Depuración" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.EnableMod)), "Habilitar mod" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Habilitado**: el mod decide cuánto cuesta demoler edificios privados y cómo reacciona la ciudad.\n\n**Deshabilitado**: la demolición funciona como en el juego base." },
@@ -46,7 +46,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "La felicidad máxima que puede perder toda la ciudad por expropiaciones a la vez." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Escala de precio" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Ajusta lo que pagas a los propietarios para quedarte con sus edificios sin disgustar a la ciudad.\n\nAl 100 %, pagas un año de alquiler multiplicado por el nivel del edificio." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Ajusta lo que pagas a los propietarios para quedarte con sus edificios sin disgustar a la ciudad.\n\nAl 100 %, pagas un año de alquiler." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Coste fijo" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Lo que pagas por cada edificio que expropias." },
@@ -54,6 +54,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Penalización de felicidad ciudadana" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Cuánta felicidad pierde toda la ciudad por cada edificio que expropias. La pérdida se reduce a la mitad con cada mes del juego." },
                 { Setting.kAngerFactorLocaleID, "Uso de expropiaciones" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ShowPriceBreakdown)), "Mostrar desglose del precio" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ShowPriceBreakdown)), "**Habilitado**: al demoler a valor de mercado, el cursor también muestra cómo se calcula el precio, para que veas qué encarece un edificio.\n\n**Deshabilitado**: solo se muestra el precio." },
+                { PriceBreakdownTooltipSystem.kBreakdownLocaleID, "Alquiler anual: {YEARLY_RENT}\nEscala de precio: {PRICE_SCALE}" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "Versión" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "La versión instalada del mod.\n\nInclúyela cuando informes de un error." },

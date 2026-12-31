@@ -27,7 +27,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionControls), "Controls" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionFairMarket), "Fair Market" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionImminentDomain), "Imminent Domain" },
-                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionVersion), "Version" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionDebug), "Debug" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.EnableMod)), "Enable Mod" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Enabled**: the mod sets what bulldozing private buildings costs, and how the city reacts.\n\n**Disabled**: bulldozing works the same as in the base game." },
@@ -46,7 +46,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "The most happiness the whole city can lose from Imminent Domain at once." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Price Scale" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Scales what you pay owners to take their buildings without upsetting the city.\n\nAt 100%, you pay one year of rent multiplied by the building level." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Scales what you pay owners to take their buildings without upsetting the city.\n\nAt 100%, you pay one year of rent." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Flat Cost" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "What you pay for each building you take with Imminent Domain." },
@@ -54,6 +54,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Citizen Happiness Penalty" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "How much happiness the whole city loses for each building you take with Imminent Domain. The loss halves with each in-game month." },
                 { Setting.kAngerFactorLocaleID, "Use of Imminent Domain" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ShowPriceBreakdown)), "Show Price Breakdown" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ShowPriceBreakdown)), "**Enabled**: while bulldozing at Fair Market price, the cursor also shows how the price is worked out, so you can see what makes a building expensive.\n\n**Disabled**: only the price is shown." },
+                { PriceBreakdownTooltipSystem.kBreakdownLocaleID, "Yearly Rent: {YEARLY_RENT}\nPrice Scale: {PRICE_SCALE}" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "Version" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "The installed version of the mod.\n\nInclude it when you report a bug." },

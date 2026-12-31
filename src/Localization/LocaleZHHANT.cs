@@ -27,7 +27,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionControls), "操作" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionFairMarket), "市價" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionImminentDomain), "強制徵收" },
-                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionVersion), "版本" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionDebug), "除錯" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.EnableMod)), "啟用模組" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**啟用**：由模組決定剷平私人建築的費用以及城市的反應。\n\n**停用**：剷平與基礎遊戲相同。" },
@@ -46,7 +46,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "整個城市在同一時間因強制徵收最多損失的幸福指數。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "價格比例" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "調整你向業主支付的金額，以便在不引起城市不滿的情況下徵收建築。\n\n設為100%時，需支付一年租金乘以建築等級的金額。" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "調整你向業主支付的金額，以便在不引起城市不滿的情況下徵收建築。\n\n設為100%時，需支付一年的租金。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "固定費用" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "每強制徵收一棟建築所支付的金額。" },
@@ -54,6 +54,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "市民幸福指數懲罰" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "每強制徵收一棟建築，整個城市損失的幸福指數。損失每過一個遊戲月就會減半。" },
                 { Setting.kAngerFactorLocaleID, "實施強制徵收" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ShowPriceBreakdown)), "顯示價格明細" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ShowPriceBreakdown)), "**啟用**：按市價剷平時，游標處還會顯示價格的計算方式，方便你看出建築為何昂貴。\n\n**停用**：只顯示價格。" },
+                { PriceBreakdownTooltipSystem.kBreakdownLocaleID, "年租金：{YEARLY_RENT}\n價格比例：{PRICE_SCALE}" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "版本" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "目前安裝的模組版本。\n\n提交錯誤報告時請附上此資訊。" },

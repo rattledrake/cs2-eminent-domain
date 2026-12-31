@@ -27,7 +27,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionControls), "Commandes" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionFairMarket), "Valeur du marché" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionImminentDomain), "Expropriation" },
-                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionVersion), "Version" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionDebug), "Débogage" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.EnableMod)), "Activer le mod" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Activé** : le mod fixe le coût de démolition des bâtiments privés et la réaction de la ville.\n\n**Désactivé** : la démolition fonctionne comme dans le jeu de base." },
@@ -46,7 +46,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Le bonheur maximal que toute la ville peut perdre à la fois à cause des expropriations." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Échelle de prix" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Ajuste ce que vous payez aux propriétaires pour prendre leurs bâtiments sans mécontenter la ville.\n\nÀ 100 %, vous payez un an de loyer multiplié par le niveau du bâtiment." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Ajuste ce que vous payez aux propriétaires pour prendre leurs bâtiments sans mécontenter la ville.\n\nÀ 100 %, vous payez un an de loyer." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Coût forfaitaire" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Ce que vous payez pour chaque bâtiment exproprié." },
@@ -54,6 +54,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Pénalité de bonheur des citoyens" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Le bonheur que perd toute la ville pour chaque bâtiment exproprié. La perte diminue de moitié à chaque mois de jeu." },
                 { Setting.kAngerFactorLocaleID, "Recours aux expropriations" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ShowPriceBreakdown)), "Afficher le détail du prix" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ShowPriceBreakdown)), "**Activé** : lors d'une démolition à la valeur du marché, le curseur montre aussi comment le prix est calculé, pour voir ce qui rend un bâtiment cher.\n\n**Désactivé** : seul le prix est affiché." },
+                { PriceBreakdownTooltipSystem.kBreakdownLocaleID, "Loyer annuel : {YEARLY_RENT}\nÉchelle de prix : {PRICE_SCALE}" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "Version" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "La version installée du mod.\n\nIndiquez-la lorsque vous signalez un bug." },

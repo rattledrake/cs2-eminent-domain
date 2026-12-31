@@ -27,7 +27,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionControls), "操作" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionFairMarket), "市場価格" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionImminentDomain), "強制収用" },
-                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionVersion), "バージョン" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionDebug), "デバッグ" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.EnableMod)), "MODを有効化" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**有効**：民間の建物を撤去する費用と都市の反応をMODが決めます。\n\n**無効**：撤去はベースゲームと同じように動作します。" },
@@ -46,7 +46,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "強制収用によって都市全体が一度に失う幸福度の最大値です。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "価格倍率" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "都市の不満を招かずに建物を取得するため、所有者に支払う金額を調整します。\n\n100%の場合、1年分の賃料に建物のレベルを掛けた金額を支払います。" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "都市の不満を招かずに建物を取得するため、所有者に支払う金額を調整します。\n\n100%の場合、1年分の賃料を支払います。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "定額費用" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "強制収用する建物1棟ごとに支払う金額です。" },
@@ -54,6 +54,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "市民の幸福度ペナルティ" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "強制収用する建物1棟ごとに都市全体で低下する幸福度です。低下分はゲーム内で1か月経つごとに半減します。" },
                 { Setting.kAngerFactorLocaleID, "強制収用の実施" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ShowPriceBreakdown)), "価格の内訳を表示" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ShowPriceBreakdown)), "**有効**：市場価格で撤去するとき、価格の計算方法もカーソルに表示され、建物が高くなる理由を確認できます。\n\n**無効**：価格のみが表示されます。" },
+                { PriceBreakdownTooltipSystem.kBreakdownLocaleID, "年間賃料：{YEARLY_RENT}\n価格倍率：{PRICE_SCALE}" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "バージョン" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "インストールされているMODのバージョンです。\n\n不具合を報告する際に記載してください。" },

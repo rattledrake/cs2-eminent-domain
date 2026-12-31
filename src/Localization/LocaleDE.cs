@@ -27,7 +27,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionControls), "Steuerung" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionFairMarket), "Marktwert" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionImminentDomain), "Enteignung" },
-                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionVersion), "Version" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionDebug), "Debug" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.EnableMod)), "Mod aktivieren" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Aktiviert**: Der Mod legt fest, was das Planieren privater Gebäude kostet und wie die Stadt darauf reagiert.\n\n**Deaktiviert**: Das Planieren funktioniert wie im Basisspiel." },
@@ -46,7 +46,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Wie viel Zufriedenheit die ganze Stadt durch Enteignung höchstens auf einmal verlieren kann." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Preisfaktor" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Skaliert, was du den Eigentümern zahlst, um ihre Gebäude zu übernehmen, ohne die Stadt zu verärgern.\n\nBei 100 % zahlst du eine Jahresmiete multipliziert mit der Gebäudestufe." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Skaliert, was du den Eigentümern zahlst, um ihre Gebäude zu übernehmen, ohne die Stadt zu verärgern.\n\nBei 100 % zahlst du eine Jahresmiete." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Pauschale" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Was du für jedes Gebäude zahlst, das du enteignest." },
@@ -54,6 +54,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Zufriedenheitsverlust der Bürger" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Wie viel Zufriedenheit die ganze Stadt für jedes enteignete Gebäude verliert. Der Verlust halbiert sich mit jedem Monat im Spiel." },
                 { Setting.kAngerFactorLocaleID, "Einsatz von Enteignungen" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ShowPriceBreakdown)), "Preisaufschlüsselung anzeigen" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ShowPriceBreakdown)), "**Aktiviert**: Beim Planieren zum Marktwert zeigt der Cursor zusätzlich, wie sich der Preis ergibt, damit du siehst, was ein Gebäude teuer macht.\n\n**Deaktiviert**: Nur der Preis wird angezeigt." },
+                { PriceBreakdownTooltipSystem.kBreakdownLocaleID, "Jahresmiete: {YEARLY_RENT}\nPreisfaktor: {PRICE_SCALE}" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "Version" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "Die installierte Version des Mods.\n\nGib sie an, wenn du einen Fehler meldest." },

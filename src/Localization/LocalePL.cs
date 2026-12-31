@@ -27,7 +27,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionControls), "Sterowanie" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionFairMarket), "Wartość rynkowa" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionImminentDomain), "Wywłaszczenie" },
-                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionVersion), "Wersja" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionDebug), "Wyszukiwanie błędów" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.EnableMod)), "Włącz mod" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Włączony**: mod ustala koszt wyburzania prywatnych budynków i reakcję miasta.\n\n**Wyłączony**: wyburzanie działa jak w podstawowej grze." },
@@ -46,7 +46,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Największy spadek zadowolenia, jaki całe miasto może naraz ponieść przez wywłaszczenia." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Skala ceny" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Skaluje kwotę, którą płacisz właścicielom za przejęcie ich budynków bez gniewu miasta.\n\nPrzy 100% płacisz roczny czynsz pomnożony przez poziom budynku." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Skaluje kwotę, którą płacisz właścicielom za przejęcie ich budynków bez gniewu miasta.\n\nPrzy 100% płacisz roczny czynsz." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Stały koszt" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Ile płacisz za każdy wywłaszczony budynek." },
@@ -54,6 +54,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Spadek zadowolenia mieszkańców" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Ile zadowolenia traci całe miasto za każdy wywłaszczony budynek. Spadek zmniejsza się o połowę z każdym miesiącem w grze." },
                 { Setting.kAngerFactorLocaleID, "Stosowanie wywłaszczeń" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ShowPriceBreakdown)), "Pokaż rozbicie ceny" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ShowPriceBreakdown)), "**Włączone**: podczas wyburzania po wartości rynkowej kursor pokazuje też, jak obliczana jest cena, aby było widać, co podnosi cenę budynku.\n\n**Wyłączone**: wyświetlana jest tylko cena." },
+                { PriceBreakdownTooltipSystem.kBreakdownLocaleID, "Czynsz roczny: {YEARLY_RENT}\nSkala ceny: {PRICE_SCALE}" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "Wersja" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "Zainstalowana wersja moda.\n\nDołącz tę informację podczas zgłaszania błędu." },

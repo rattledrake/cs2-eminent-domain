@@ -27,7 +27,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionControls), "操作" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionFairMarket), "市场价" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionImminentDomain), "强制征收" },
-                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionVersion), "版本" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionDebug), "Debug" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.EnableMod)), "启用模组" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**启用**：由模组决定铲平私人建筑的费用以及城市的反应。\n\n**禁用**：铲平与基础游戏相同。" },
@@ -46,7 +46,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "整个城市在同一时间因强制征收最多损失的幸福感。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "价格比例" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "调整你向业主支付的金额，以便在不引起城市不满的情况下征收建筑。\n\n设为100%时，需支付一年租金乘以建筑等级的金额。" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "调整你向业主支付的金额，以便在不引起城市不满的情况下征收建筑。\n\n设为100%时，需支付一年的租金。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "固定费用" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "每强制征收一栋建筑所支付的金额。" },
@@ -54,6 +54,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "市民幸福感惩罚" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "每强制征收一栋建筑，整个城市损失的幸福感。损失每过一个游戏月就会减半。" },
                 { Setting.kAngerFactorLocaleID, "实施强制征收" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ShowPriceBreakdown)), "显示价格明细" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ShowPriceBreakdown)), "**启用**：按市场价铲平时，光标处还会显示价格的计算方式，方便你看出建筑为何昂贵。\n\n**禁用**：只显示价格。" },
+                { PriceBreakdownTooltipSystem.kBreakdownLocaleID, "年租金：{YEARLY_RENT}\n价格比例：{PRICE_SCALE}" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "版本" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "已安装的模组版本。\n\n提交错误报告时请附上此信息。" },
