@@ -9,16 +9,17 @@ namespace ImminentDomain
     // The mod's page in the options menu.
     [FileLocation(nameof(ImminentDomain))]
     [SettingsUIKeyboardAction(kSwapModeAction)]
-    [SettingsUIGroupOrder(kSectionBulldozing, kSectionVersion)]
+    [SettingsUIGroupOrder(kSectionDefault, kSectionControls, kSectionFairMarket, kSectionImminentDomain, kSectionVersion)]
+    [SettingsUIShowGroupName(kSectionControls, kSectionFairMarket, kSectionImminentDomain)]
     public class Setting : ModSetting
     {
-        // The options menu tab every setting is on.
         public const string kTabGeneral = "General";
+        public const string kTabGameplay = "Gameplay";
 
-        // The settings that choose how the bulldozer behaves.
-        public const string kSectionBulldozing = "Bulldozing";
-
-        // The read-only build details players include in bug reports.
+        public const string kSectionDefault = "Default";
+        public const string kSectionControls = "Controls";
+        public const string kSectionFairMarket = "Fair Market";
+        public const string kSectionImminentDomain = "Imminent Domain";
         public const string kSectionVersion = "Version";
 
         // Names the input action that is held to use the other mode.
@@ -26,6 +27,9 @@ namespace ImminentDomain
 
         // The game's own text for low park pride, which only happens because of this mod.
         public const string kAngerFactorLocaleID = "Common.HAPPINESS_FACTOR_NEGATIVE[ParkPride]";
+
+        // On, so the mod works as soon as it is installed.
+        public const bool kDefaultEnableMod = true;
 
         // Fair Market has no lasting effect on the city, so it is the safer mode to start with.
         public const BulldozeMode kDefaultMode = BulldozeMode.FairMarket;
@@ -39,6 +43,12 @@ namespace ImminentDomain
         // Noticeable for one building, and a crisis after about five in quick succession.
         public const int kDefaultImminentDomainPenalty = 4;
 
+        // Capped, so a burst of takings can't sink the city's happiness for good.
+        public const bool kDefaultCapImminentDomainPenalty = true;
+
+        // Enough for about five buildings at the default penalty.
+        public const int kDefaultImminentDomainPenaltyCap = 20;
+
         // Creates the settings with their shipped defaults.
         public Setting(IMod mod) : base(mod)
         {
@@ -48,35 +58,27 @@ namespace ImminentDomain
         // Restores every setting except key bindings to its shipped default.
         public override void SetDefaults()
         {
+            EnableMod = kDefaultEnableMod;
             DefaultMode = kDefaultMode;
             FairMarketPricePercent = kDefaultFairMarketPricePercent;
             ImminentDomainFee = kDefaultImminentDomainFee;
             ImminentDomainPenalty = kDefaultImminentDomainPenalty;
+            CapImminentDomainPenalty = kDefaultCapImminentDomainPenalty;
+            ImminentDomainPenaltyCap = kDefaultImminentDomainPenaltyCap;
         }
 
+        // Whether the mod sets bulldozing costs and angers the city, instead of the base game's behavior.
+        [SettingsUISection(kTabGeneral, kSectionDefault)]
+        public bool EnableMod { get; set; }
+
         // The mode the bulldozer uses while the swap key is not held.
-        [SettingsUISection(kTabGeneral, kSectionBulldozing)]
+        [SettingsUISection(kTabGeneral, kSectionControls)]
         public BulldozeMode DefaultMode { get; set; }
 
         // Held while bulldozing to use the mode that is not the default.
         [SettingsUIKeyboardBinding(BindingKeyboard.N, kSwapModeAction)]
-        [SettingsUISection(kTabGeneral, kSectionBulldozing)]
+        [SettingsUISection(kTabGeneral, kSectionControls)]
         public ProxyBinding SwapModeKey { get; set; }
-
-        // Scales the Fair Market price of every building.
-        [SettingsUISlider(min = 5, max = 200, step = 5, unit = Unit.kPercentage)]
-        [SettingsUISection(kTabGeneral, kSectionBulldozing)]
-        public int FairMarketPricePercent { get; set; }
-
-        // What Imminent Domain costs for each building, whatever it is worth.
-        [SettingsUISlider(min = 0, max = 100000, step = 1000, unit = Unit.kMoney)]
-        [SettingsUISection(kTabGeneral, kSectionBulldozing)]
-        public int ImminentDomainFee { get; set; }
-
-        // Happiness points the whole city loses for each building taken with Imminent Domain.
-        [SettingsUISlider(min = 0, max = 10, step = 1, unit = Unit.kInteger)]
-        [SettingsUISection(kTabGeneral, kSectionBulldozing)]
-        public int ImminentDomainPenalty { get; set; }
 
         // Read-only, so players can confirm which build they're on when reporting issues.
         [SettingsUISection(kTabGeneral, kSectionVersion)]
@@ -90,5 +92,30 @@ namespace ImminentDomain
 #else
             "Release";
 #endif
+
+        // Whether the city's total happiness loss from Imminent Domain is held at a maximum.
+        [SettingsUISection(kTabGameplay, kSectionDefault)]
+        public bool CapImminentDomainPenalty { get; set; }
+
+        // The most happiness the city can lose from Imminent Domain while the cap is on.
+        [SettingsUISlider(min = 2, max = 100, step = 5, unit = Unit.kInteger)]
+        [SettingsUISection(kTabGameplay, kSectionDefault)]
+        [SettingsUIDisableByCondition(typeof(Setting), nameof(CapImminentDomainPenalty), true)]
+        public int ImminentDomainPenaltyCap { get; set; }
+
+        // Scales the Fair Market price of every building.
+        [SettingsUISlider(min = 5, max = 200, step = 5, unit = Unit.kPercentage)]
+        [SettingsUISection(kTabGameplay, kSectionFairMarket)]
+        public int FairMarketPricePercent { get; set; }
+
+        // What Imminent Domain costs for each building, whatever it is worth.
+        [SettingsUISlider(min = 0, max = 100000, step = 1000, unit = Unit.kMoney)]
+        [SettingsUISection(kTabGameplay, kSectionImminentDomain)]
+        public int ImminentDomainFee { get; set; }
+
+        // Happiness points the whole city loses for each building taken with Imminent Domain.
+        [SettingsUISlider(min = 0, max = 10, step = 1, unit = Unit.kInteger)]
+        [SettingsUISection(kTabGameplay, kSectionImminentDomain)]
+        public int ImminentDomainPenalty { get; set; }
     }
 }

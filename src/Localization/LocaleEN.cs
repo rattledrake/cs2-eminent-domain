@@ -22,29 +22,43 @@ namespace ImminentDomain
                 { m_Setting.GetSettingsLocaleID(), "Imminent Domain" },
                 { m_Setting.GetBindingMapLocaleID(), "Imminent Domain" },
                 { m_Setting.GetOptionTabLocaleID(Setting.kTabGeneral), "General" },
-                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionBulldozing), "Bulldozing" },
+                { m_Setting.GetOptionTabLocaleID(Setting.kTabGameplay), "Gameplay" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionDefault), "Default" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionControls), "Controls" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionFairMarket), "Fair Market" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionImminentDomain), "Imminent Domain" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionVersion), "Version" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Default mode" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "How the bulldozer takes private buildings unless you hold the other mode key.\n\n**Fair Market**: pay the owners what the property is worth.\n\n**Imminent Domain**: pay a small flat fee, but upset the whole city." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.EnableMod)), "Enable Mod" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Enabled**: the mod sets what bulldozing private buildings costs, and how the city reacts.\n\n**Disabled**: bulldozing works the same as in the base game." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Hold for other mode" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Hold this key while bulldozing to use the mode that is not your default." },
-                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Hold for other mode" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Default Mode" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "How the bulldozer takes private buildings when you are not holding the Swap Mode key.\n\n**Fair Market**: pay the owners what the property is worth.\n\n**Imminent Domain**: pay a small flat fee, but upset the whole city." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Fair Market price" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Scales what Fair Market costs. At 100%, you pay one year of rent multiplied by the building level." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Swap Mode" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Hold this key while bulldozing to use the other mode." },
+                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Swap Bulldozing Mode" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Imminent Domain fee" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "The flat fee for each building you take with Imminent Domain, whatever it is worth." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Cap Imminent Domain Penalty" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**Enabled**: the city never loses more happiness from Imminent Domain than the Penalty Cap.\n\n**Disabled**: the happiness loss has no limit." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Imminent Domain happiness penalty" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "How much happiness the whole city loses for each building you take with Imminent Domain. The total never goes above 20, and halves with each in-game month that passes." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Penalty Cap" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "The most happiness the whole city can lose from Imminent Domain at once." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Price Scale" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Scales what you pay owners to take their buildings without upsetting the city.\n\nAt 100%, you pay one year of rent multiplied by the building level." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Flat Cost" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "What you pay for each building you take with Imminent Domain." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Citizen Happiness Penalty" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "How much happiness the whole city loses for each building you take with Imminent Domain. The loss halves with each in-game month." },
                 { Setting.kAngerFactorLocaleID, "Use of imminent domain" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "Version" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "The installed version of the mod.\n\nInclude this when filing a bug report." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "The installed version of the mod.\n\nInclude it when you report a bug." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ReleaseChannel)), "Release channel" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ReleaseChannel)), "Release Channel" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ReleaseChannel)), "" },
 
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "Fair Market" },

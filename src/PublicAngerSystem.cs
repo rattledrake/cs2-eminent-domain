@@ -11,9 +11,6 @@ namespace ImminentDomain
     // Lowers happiness across the city after imminent domain is used, until people get over it.
     public partial class PublicAngerSystem : GameSystemBase, IDefaultSerializable, ISerializable
     {
-        // The most happiness the city can lose, however many buildings are taken.
-        public const float kMaxAnger = 20f;
-
         // How many in-game days it takes for the anger to halve.
         private const float kHalfLifeDays = 1f;
 
@@ -37,7 +34,7 @@ namespace ImminentDomain
         // Angers the city over buildings that were just taken.
         public void AddTakenBuildings(int buildingCount)
         {
-            Anger = math.min(Anger + buildingCount * Mod.Settings.ImminentDomainPenalty, kMaxAnger);
+            Anger = CapAnger(Anger + buildingCount * Mod.Settings.ImminentDomainPenalty);
         }
 
         // Saves the anger with the city.
@@ -52,7 +49,7 @@ namespace ImminentDomain
         {
             reader.Read(out int _);
             reader.Read(out float anger);
-            Anger = math.clamp(anger, 0f, kMaxAnger);
+            Anger = CapAnger(math.max(anger, 0f));
         }
 
         // Starts a city that has no saved anger with none.
@@ -70,13 +67,18 @@ namespace ImminentDomain
 
         protected override void OnUpdate()
         {
-            Anger = GetDecayedAnger();
+            Anger = CapAnger(GetDecayedAnger());
 
-            bool shouldApply = Anger > 0f && EntityManager.HasBuffer<CityModifier>(m_CitySystem.City);
+            bool shouldApply = Mod.Settings.EnableMod && Anger > 0f && EntityManager.HasBuffer<CityModifier>(m_CitySystem.City);
             if (shouldApply)
             {
                 ApplyAnger();
             }
+        }
+
+        private static float CapAnger(float anger)
+        {
+            return Mod.Settings.CapImminentDomainPenalty ? math.min(anger, Mod.Settings.ImminentDomainPenaltyCap) : anger;
         }
 
         private float GetDecayedAnger()

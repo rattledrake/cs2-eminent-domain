@@ -22,23 +22,37 @@ namespace ImminentDomain
                 { m_Setting.GetSettingsLocaleID(), "Imminent Domain" },
                 { m_Setting.GetBindingMapLocaleID(), "Imminent Domain" },
                 { m_Setting.GetOptionTabLocaleID(Setting.kTabGeneral), "일반" },
-                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionBulldozing), "철거" },
+                { m_Setting.GetOptionTabLocaleID(Setting.kTabGameplay), "게임플레이" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionDefault), "기본" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionControls), "조작" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionFairMarket), "시장 가격" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionImminentDomain), "강제 수용" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionVersion), "버전" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.EnableMod)), "모드 활성화" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**활성화**: 민간 건물 철거 비용과 도시의 반응을 모드가 정합니다.\n\n**비활성화**: 철거가 기본 게임과 같이 작동합니다." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "기본 모드" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "다른 모드 키를 누르고 있지 않을 때 민간 건물을 취득하는 방식입니다.\n\n**시장 가격**: 소유주에게 부동산의 가치만큼 지불합니다.\n\n**강제 수용**: 적은 고정 비용만 지불하지만 도시 전체의 불만을 삽니다." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "모드 전환 키를 누르고 있지 않을 때 민간 건물을 취득하는 방식입니다.\n\n**시장 가격**: 소유주에게 부동산의 가치만큼 지불합니다.\n\n**강제 수용**: 적은 고정 비용만 지불하지만 도시 전체의 불만을 삽니다." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "누르고 있으면 다른 모드" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "철거할 때 이 키를 누르고 있으면 기본이 아닌 모드를 사용합니다." },
-                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "누르고 있으면 다른 모드" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "모드 전환" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "철거할 때 이 키를 누르고 있으면 다른 모드를 사용합니다." },
+                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "철거 모드 전환" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "시장 가격 배율" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "시장 가격 모드의 비용을 조정합니다. 100%일 때 1년 치 임대료에 건물 레벨을 곱한 금액을 지불합니다." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "강제 수용 페널티 제한" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**활성화**: 강제 수용으로 도시가 잃는 행복이 페널티 상한을 넘지 않습니다.\n\n**비활성화**: 행복 감소에 제한이 없습니다." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "강제 수용 비용" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "건물의 가치와 관계없이 강제 수용하는 건물마다 지불하는 고정 비용입니다." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "페널티 상한" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "강제 수용으로 도시 전체가 한 번에 잃을 수 있는 최대 행복입니다." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "강제 수용 행복 감소" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "강제 수용하는 건물마다 도시 전체가 잃는 행복입니다. 합계는 20을 넘지 않으며, 게임 내 한 달이 지날 때마다 절반으로 줄어듭니다." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "가격 배율" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "도시의 불만을 사지 않고 건물을 취득하기 위해 소유주에게 지불하는 금액을 조정합니다.\n\n100%일 때 1년 치 임대료에 건물 레벨을 곱한 금액을 지불합니다." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "고정 비용" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "강제 수용하는 건물마다 지불하는 금액입니다." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "시민 행복 페널티" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "강제 수용하는 건물마다 도시 전체가 잃는 행복입니다. 감소량은 게임 내 한 달이 지날 때마다 절반으로 줄어듭니다." },
                 { Setting.kAngerFactorLocaleID, "강제 수용 시행" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "버전" },

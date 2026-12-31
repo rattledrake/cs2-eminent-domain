@@ -22,23 +22,37 @@ namespace ImminentDomain
                 { m_Setting.GetSettingsLocaleID(), "Imminent Domain" },
                 { m_Setting.GetBindingMapLocaleID(), "Imminent Domain" },
                 { m_Setting.GetOptionTabLocaleID(Setting.kTabGeneral), "Ogólne" },
-                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionBulldozing), "Wyburzanie" },
+                { m_Setting.GetOptionTabLocaleID(Setting.kTabGameplay), "Rozgrywka" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionDefault), "Domyślny" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionControls), "Sterowanie" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionFairMarket), "Wartość rynkowa" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionImminentDomain), "Wywłaszczenie" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionVersion), "Wersja" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.EnableMod)), "Włącz mod" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Włączony**: mod ustala koszt wyburzania prywatnych budynków i reakcję miasta.\n\n**Wyłączony**: wyburzanie działa jak w podstawowej grze." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Tryb domyślny" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Jak buldożer przejmuje prywatne budynki, gdy nie przytrzymujesz klawisza drugiego trybu.\n\n**Wartość rynkowa**: zapłać właścicielom tyle, ile warta jest nieruchomość.\n\n**Wywłaszczenie**: zapłać niewielką stałą opłatę, ale rozgniewaj całe miasto." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Jak buldożer przejmuje prywatne budynki, gdy nie przytrzymujesz klawisza Zmień tryb.\n\n**Wartość rynkowa**: zapłać właścicielom tyle, ile warta jest nieruchomość.\n\n**Wywłaszczenie**: zapłać niewielką stałą opłatę, ale rozgniewaj całe miasto." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Przytrzymaj, aby użyć drugiego trybu" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Przytrzymaj ten klawisz podczas wyburzania, aby użyć trybu innego niż domyślny." },
-                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Przytrzymaj, aby użyć drugiego trybu" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Zmień tryb" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Przytrzymaj ten klawisz podczas wyburzania, aby użyć drugiego trybu." },
+                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Zmień tryb wyburzania" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Cena według wartości rynkowej" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Skaluje koszt trybu Wartość rynkowa. Przy 100% płacisz roczny czynsz pomnożony przez poziom budynku." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Ogranicz karę za wywłaszczenie" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**Włączone**: miasto nigdy nie traci przez wywłaszczenia więcej zadowolenia, niż wynosi limit kary.\n\n**Wyłączone**: spadek zadowolenia nie ma limitu." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Opłata za wywłaszczenie" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Stała opłata za każdy wywłaszczony budynek, niezależnie od jego wartości." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Limit kary" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Największy spadek zadowolenia, jaki całe miasto może naraz ponieść przez wywłaszczenia." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Spadek zadowolenia za wywłaszczenie" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Ile zadowolenia traci całe miasto za każdy wywłaszczony budynek. Łączny spadek nigdy nie przekracza 20 i zmniejsza się o połowę z każdym miesiącem w grze." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Skala ceny" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Skaluje kwotę, którą płacisz właścicielom za przejęcie ich budynków bez gniewu miasta.\n\nPrzy 100% płacisz roczny czynsz pomnożony przez poziom budynku." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Stały koszt" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Ile płacisz za każdy wywłaszczony budynek." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Spadek zadowolenia mieszkańców" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Ile zadowolenia traci całe miasto za każdy wywłaszczony budynek. Spadek zmniejsza się o połowę z każdym miesiącem w grze." },
                 { Setting.kAngerFactorLocaleID, "Stosowanie wywłaszczeń" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "Wersja" },

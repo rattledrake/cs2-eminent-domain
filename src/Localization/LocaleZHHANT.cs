@@ -22,23 +22,37 @@ namespace ImminentDomain
                 { m_Setting.GetSettingsLocaleID(), "Imminent Domain" },
                 { m_Setting.GetBindingMapLocaleID(), "Imminent Domain" },
                 { m_Setting.GetOptionTabLocaleID(Setting.kTabGeneral), "綜合" },
-                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionBulldozing), "剷平" },
+                { m_Setting.GetOptionTabLocaleID(Setting.kTabGameplay), "玩法" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionDefault), "預設" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionControls), "操作" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionFairMarket), "市價" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionImminentDomain), "強制徵收" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionVersion), "版本" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.EnableMod)), "啟用模組" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**啟用**：由模組決定剷平私人建築的費用以及城市的反應。\n\n**停用**：剷平與基礎遊戲相同。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "預設模式" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "未按住另一模式的按鍵時，推土機徵收私人建築的方式。\n\n**市價**：按房產的價值向業主付款。\n\n**強制徵收**：只需支付少量固定費用，但會引起全城不滿。" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "未按住「切換模式」鍵時，推土機徵收私人建築的方式。\n\n**市價**：按房產的價值向業主付款。\n\n**強制徵收**：只需支付少量固定費用，但會引起全城不滿。" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "按住以使用另一模式" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "剷平建築時按住此鍵，即可使用非預設的模式。" },
-                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "按住以使用另一模式" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "切換模式" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "剷平建築時按住此鍵，即可使用另一模式。" },
+                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "切換剷平模式" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "市價比例" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "調整市價模式的費用。設為100%時，需支付一年租金乘以建築等級的金額。" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "限制強制徵收懲罰" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**啟用**：城市因強制徵收損失的幸福指數永遠不會超過懲罰上限。\n\n**停用**：幸福指數損失沒有上限。" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "強制徵收費用" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "每徵收一棟建築所支付的固定費用，與其價值無關。" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "懲罰上限" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "整個城市在同一時間因強制徵收最多損失的幸福指數。" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "強制徵收的幸福指數懲罰" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "每強制徵收一棟建築，整個城市損失的幸福指數。總損失不會超過20，並且每過一個遊戲月就會減半。" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "價格比例" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "調整你向業主支付的金額，以便在不引起城市不滿的情況下徵收建築。\n\n設為100%時，需支付一年租金乘以建築等級的金額。" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "固定費用" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "每強制徵收一棟建築所支付的金額。" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "市民幸福指數懲罰" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "每強制徵收一棟建築，整個城市損失的幸福指數。損失每過一個遊戲月就會減半。" },
                 { Setting.kAngerFactorLocaleID, "實施強制徵收" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "版本" },

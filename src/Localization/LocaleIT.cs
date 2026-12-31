@@ -22,27 +22,41 @@ namespace ImminentDomain
                 { m_Setting.GetSettingsLocaleID(), "Imminent Domain" },
                 { m_Setting.GetBindingMapLocaleID(), "Imminent Domain" },
                 { m_Setting.GetOptionTabLocaleID(Setting.kTabGeneral), "Generale" },
-                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionBulldozing), "Demolizione" },
+                { m_Setting.GetOptionTabLocaleID(Setting.kTabGameplay), "Gameplay" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionDefault), "Predefinito" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionControls), "Comandi" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionFairMarket), "Valore di mercato" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionImminentDomain), "Esproprio" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionVersion), "Versione" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.EnableMod)), "Attiva mod" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Attivata**: la mod decide quanto costa demolire gli edifici privati e come reagisce la città.\n\n**Disattivata**: la demolizione funziona come nel gioco base." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Modalità predefinita" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Come vengono acquisiti gli edifici privati da demolire se non tieni premuto il tasto dell'altra modalità.\n\n**Valore di mercato**: paga ai proprietari quanto vale l'immobile.\n\n**Esproprio**: paga una piccola tariffa fissa, ma scontenta l'intera città." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Come acquisisci gli edifici privati da demolire quando non tieni premuto il tasto Cambia modalità.\n\n**Valore di mercato**: paga ai proprietari quanto vale l'immobile.\n\n**Esproprio**: paga una piccola tariffa fissa, ma scontenta l'intera città." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Tieni premuto per l'altra modalità" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Tieni premuto questo tasto durante la demolizione per usare la modalità non predefinita." },
-                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Tieni premuto per l'altra modalità" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Cambia modalità" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Tieni premuto questo tasto durante la demolizione per usare l'altra modalità." },
+                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Cambia modalità di demolizione" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Prezzo al valore di mercato" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Regola il costo della modalità Valore di mercato. Al 100%, paghi un anno di affitto moltiplicato per il livello dell'edificio." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Limita penalità per esproprio" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**Attivata**: la città non perde mai per gli espropri più felicità del limite della penalità.\n\n**Disattivata**: la perdita di felicità non ha limiti." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Tariffa di esproprio" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "La tariffa fissa per ogni edificio espropriato, qualunque sia il suo valore." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Limite della penalità" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "La felicità massima che tutta la città può perdere per gli espropri in un dato momento." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Penalità di felicità per esproprio" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Quanta felicità perde tutta la città per ogni edificio espropriato. Il totale non supera mai 20 e si dimezza a ogni mese di gioco." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Scala del prezzo" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Regola quanto paghi ai proprietari per prendere i loro edifici senza scontentare la città.\n\nAl 100%, paghi un anno di affitto moltiplicato per il livello dell'edificio." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Costo fisso" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Quanto paghi per ogni edificio che espropri." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Penalità di felicità dei cittadini" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Quanta felicità perde tutta la città per ogni edificio che espropri. La perdita si dimezza a ogni mese di gioco." },
                 { Setting.kAngerFactorLocaleID, "Ricorso agli espropri" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "Versione" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "La versione installata della mod.\n\nIncludi questa informazione quando segnali un bug." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "La versione installata della mod.\n\nIndicala quando segnali un bug." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ReleaseChannel)), "Canale di rilascio" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ReleaseChannel)), "" },

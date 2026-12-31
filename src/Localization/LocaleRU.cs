@@ -22,23 +22,37 @@ namespace ImminentDomain
                 { m_Setting.GetSettingsLocaleID(), "Imminent Domain" },
                 { m_Setting.GetBindingMapLocaleID(), "Imminent Domain" },
                 { m_Setting.GetOptionTabLocaleID(Setting.kTabGeneral), "Общее" },
-                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionBulldozing), "Снос" },
+                { m_Setting.GetOptionTabLocaleID(Setting.kTabGameplay), "Игровой процесс" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionDefault), "По умолчанию" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionControls), "Управление" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionFairMarket), "Рыночная цена" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionImminentDomain), "Принудительное изъятие" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionVersion), "Версия" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.EnableMod)), "Включить мод" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Включено**: мод определяет, сколько стоит снос частных зданий и как на него реагирует город.\n\n**Выключено**: снос работает как в базовой игре." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Режим по умолчанию" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Как бульдозер изымает частные здания, если не удерживать клавишу другого режима.\n\n**Рыночная цена**: заплатите владельцам столько, сколько стоит недвижимость.\n\n**Принудительное изъятие**: заплатите небольшую фиксированную сумму, но вызовите недовольство всего города." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Как бульдозер изымает частные здания, если не удерживать клавишу «Сменить режим».\n\n**Рыночная цена**: заплатите владельцам столько, сколько стоит недвижимость.\n\n**Принудительное изъятие**: заплатите небольшую фиксированную сумму, но вызовите недовольство всего города." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Удерживать для другого режима" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Удерживайте эту клавишу при сносе, чтобы использовать режим, отличный от выбранного по умолчанию." },
-                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Удерживать для другого режима" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Сменить режим" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Удерживайте эту клавишу при сносе, чтобы использовать другой режим." },
+                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Сменить режим сноса" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Цена по рыночной стоимости" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Изменяет стоимость в режиме «Рыночная цена». При 100% вы платите годовую арендную плату, умноженную на уровень здания." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Ограничить штраф за изъятие" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**Включено**: город никогда не теряет из-за изъятий больше довольства, чем предел штрафа.\n\n**Выключено**: потеря довольства не ограничена." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Плата за принудительное изъятие" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Фиксированная плата за каждое изъятое здание независимо от его стоимости." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Предел штрафа" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Наибольшая потеря довольства, которую весь город может понести из-за изъятий за один раз." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Потеря довольства при изъятии" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Сколько довольства теряет весь город за каждое изъятое здание. Общая потеря не превышает 20 и уменьшается вдвое с каждым игровым месяцем." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Множитель цены" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Изменяет сумму, которую вы платите владельцам, чтобы забрать их здания, не вызывая недовольства города.\n\nПри 100% вы платите годовую арендную плату, умноженную на уровень здания." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Фиксированная плата" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Сколько вы платите за каждое изъятое здание." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Потеря довольства жителей" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Сколько довольства теряет весь город за каждое изъятое здание. Потеря уменьшается вдвое с каждым игровым месяцем." },
                 { Setting.kAngerFactorLocaleID, "Применение принудительного изъятия" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "Версия" },

@@ -22,23 +22,37 @@ namespace ImminentDomain
                 { m_Setting.GetSettingsLocaleID(), "Imminent Domain" },
                 { m_Setting.GetBindingMapLocaleID(), "Imminent Domain" },
                 { m_Setting.GetOptionTabLocaleID(Setting.kTabGeneral), "一般" },
-                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionBulldozing), "撤去" },
+                { m_Setting.GetOptionTabLocaleID(Setting.kTabGameplay), "ゲームプレイ" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionDefault), "デフォルト" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionControls), "操作" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionFairMarket), "市場価格" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionImminentDomain), "強制収用" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionVersion), "バージョン" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.EnableMod)), "MODを有効化" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**有効**：民間の建物を撤去する費用と都市の反応をMODが決めます。\n\n**無効**：撤去はベースゲームと同じように動作します。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "既定のモード" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "もう一方のモードのキーを押していないときに、民間の建物を取得する方法です。\n\n**市場価格**：所有者に物件の価値に見合う金額を支払います。\n\n**強制収用**：少額の定額料金で済みますが、都市全体の不満を招きます。" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "「モード切替」キーを押していないときに、民間の建物を取得する方法です。\n\n**市場価格**：所有者に物件の価値に見合う金額を支払います。\n\n**強制収用**：少額の定額料金で済みますが、都市全体の不満を招きます。" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "押している間、別モード" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "撤去中にこのキーを押し続けると、既定ではないほうのモードを使用します。" },
-                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "押している間、別モード" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "モード切替" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "撤去中にこのキーを押し続けると、もう一方のモードを使用します。" },
+                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "撤去モードを切替" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "市場価格の倍率" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "市場価格モードの費用を調整します。100%の場合、1年分の賃料に建物のレベルを掛けた金額を支払います。" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "強制収用のペナルティを制限" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**有効**：強制収用で都市が失う幸福度は、ペナルティ上限を超えません。\n\n**無効**：幸福度の低下に上限はありません。" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "強制収用の料金" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "強制収用する建物1棟ごとの定額料金です。建物の価値は影響しません。" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "ペナルティ上限" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "強制収用によって都市全体が一度に失う幸福度の最大値です。" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "強制収用による幸福度の低下" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "強制収用する建物1棟ごとに都市全体で低下する幸福度です。合計が20を超えることはなく、ゲーム内で1か月経つごとに半減します。" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "価格倍率" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "都市の不満を招かずに建物を取得するため、所有者に支払う金額を調整します。\n\n100%の場合、1年分の賃料に建物のレベルを掛けた金額を支払います。" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "定額費用" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "強制収用する建物1棟ごとに支払う金額です。" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "市民の幸福度ペナルティ" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "強制収用する建物1棟ごとに都市全体で低下する幸福度です。低下分はゲーム内で1か月経つごとに半減します。" },
                 { Setting.kAngerFactorLocaleID, "強制収用の実施" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "バージョン" },

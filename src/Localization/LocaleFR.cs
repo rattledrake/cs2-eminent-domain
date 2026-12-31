@@ -22,23 +22,37 @@ namespace ImminentDomain
                 { m_Setting.GetSettingsLocaleID(), "Imminent Domain" },
                 { m_Setting.GetBindingMapLocaleID(), "Imminent Domain" },
                 { m_Setting.GetOptionTabLocaleID(Setting.kTabGeneral), "Général" },
-                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionBulldozing), "Démolition" },
+                { m_Setting.GetOptionTabLocaleID(Setting.kTabGameplay), "Gameplay" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionDefault), "Paramètres par défaut" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionControls), "Commandes" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionFairMarket), "Valeur du marché" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionImminentDomain), "Expropriation" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionVersion), "Version" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.EnableMod)), "Activer le mod" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Activé** : le mod fixe le coût de démolition des bâtiments privés et la réaction de la ville.\n\n**Désactivé** : la démolition fonctionne comme dans le jeu de base." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Mode par défaut" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Comment le bulldozer acquiert les bâtiments privés tant que vous ne maintenez pas la touche de l'autre mode.\n\n**Valeur du marché** : payez aux propriétaires ce que vaut le bien.\n\n**Expropriation** : payez un petit forfait, mais mécontentez toute la ville." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Comment le bulldozer acquiert les bâtiments privés tant que vous ne maintenez pas la touche Changer de mode.\n\n**Valeur du marché** : payez aux propriétaires ce que vaut le bien.\n\n**Expropriation** : payez un petit forfait, mais mécontentez toute la ville." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Maintenir pour l'autre mode" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Maintenez cette touche pendant la démolition pour utiliser le mode qui n'est pas celui par défaut." },
-                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Maintenir pour l'autre mode" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Changer de mode" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Maintenez cette touche pendant la démolition pour utiliser l'autre mode." },
+                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Changer de mode de démolition" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Prix à la valeur du marché" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Ajuste le coût du mode Valeur du marché. À 100 %, vous payez un an de loyer multiplié par le niveau du bâtiment." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Plafonner la pénalité d'expropriation" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**Activé** : la ville ne perd jamais plus de bonheur à cause des expropriations que le plafond de pénalité.\n\n**Désactivé** : la perte de bonheur n'a pas de limite." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Forfait d'expropriation" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Le forfait pour chaque bâtiment exproprié, quelle que soit sa valeur." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Plafond de pénalité" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Le bonheur maximal que toute la ville peut perdre à la fois à cause des expropriations." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Pénalité de bonheur d'expropriation" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Le bonheur que perd toute la ville pour chaque bâtiment exproprié. Le total ne dépasse jamais 20 et diminue de moitié à chaque mois de jeu." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Échelle de prix" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Ajuste ce que vous payez aux propriétaires pour prendre leurs bâtiments sans mécontenter la ville.\n\nÀ 100 %, vous payez un an de loyer multiplié par le niveau du bâtiment." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Coût forfaitaire" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Ce que vous payez pour chaque bâtiment exproprié." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Pénalité de bonheur des citoyens" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Le bonheur que perd toute la ville pour chaque bâtiment exproprié. La perte diminue de moitié à chaque mois de jeu." },
                 { Setting.kAngerFactorLocaleID, "Recours aux expropriations" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "Version" },

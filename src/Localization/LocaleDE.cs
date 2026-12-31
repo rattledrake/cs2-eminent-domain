@@ -22,27 +22,41 @@ namespace ImminentDomain
                 { m_Setting.GetSettingsLocaleID(), "Imminent Domain" },
                 { m_Setting.GetBindingMapLocaleID(), "Imminent Domain" },
                 { m_Setting.GetOptionTabLocaleID(Setting.kTabGeneral), "Allgemein" },
-                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionBulldozing), "Planieren" },
+                { m_Setting.GetOptionTabLocaleID(Setting.kTabGameplay), "Gameplay" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionDefault), "Standard" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionControls), "Steuerung" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionFairMarket), "Marktwert" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionImminentDomain), "Enteignung" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionVersion), "Version" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.EnableMod)), "Mod aktivieren" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Aktiviert**: Der Mod legt fest, was das Planieren privater Gebäude kostet und wie die Stadt darauf reagiert.\n\n**Deaktiviert**: Das Planieren funktioniert wie im Basisspiel." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Standardmodus" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Wie die Planierraupe private Gebäude übernimmt, solange du die Taste für den anderen Modus nicht hältst.\n\n**Marktwert**: Du zahlst den Eigentümern, was das Grundstück wert ist.\n\n**Enteignung**: Du zahlst eine kleine Pauschale, verärgerst aber die ganze Stadt." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Wie die Planierraupe private Gebäude übernimmt, solange du die Taste „Modus wechseln“ nicht hältst.\n\n**Marktwert**: Du zahlst den Eigentümern, was das Grundstück wert ist.\n\n**Enteignung**: Du zahlst eine kleine Pauschale, verärgerst aber die ganze Stadt." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Für anderen Modus halten" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Halte diese Taste beim Planieren, um den Modus zu verwenden, der nicht dein Standard ist." },
-                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Für anderen Modus halten" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Modus wechseln" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Halte diese Taste beim Planieren, um den anderen Modus zu verwenden." },
+                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Planiermodus wechseln" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Preis bei Marktwert" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Skaliert die Kosten für den Modus „Marktwert“. Bei 100 % zahlst du eine Jahresmiete multipliziert mit der Gebäudestufe." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Zufriedenheitsverlust bei Enteignung begrenzen" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**Aktiviert**: Die Stadt verliert durch Enteignung nie mehr Zufriedenheit als die Obergrenze.\n\n**Deaktiviert**: Der Zufriedenheitsverlust hat keine Grenze." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Gebühr bei Enteignung" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Die Pauschale für jedes Gebäude, das du enteignest, unabhängig von seinem Wert." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Obergrenze" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Wie viel Zufriedenheit die ganze Stadt durch Enteignung höchstens auf einmal verlieren kann." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Zufriedenheitsverlust bei Enteignung" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Wie viel Zufriedenheit die ganze Stadt für jedes enteignete Gebäude verliert. Der Gesamtverlust steigt nie über 20 und halbiert sich mit jedem Monat im Spiel." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Preisfaktor" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Skaliert, was du den Eigentümern zahlst, um ihre Gebäude zu übernehmen, ohne die Stadt zu verärgern.\n\nBei 100 % zahlst du eine Jahresmiete multipliziert mit der Gebäudestufe." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Pauschale" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Was du für jedes Gebäude zahlst, das du enteignest." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Zufriedenheitsverlust der Bürger" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Wie viel Zufriedenheit die ganze Stadt für jedes enteignete Gebäude verliert. Der Verlust halbiert sich mit jedem Monat im Spiel." },
                 { Setting.kAngerFactorLocaleID, "Einsatz von Enteignungen" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "Version" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "Die installierte Version des Mods.\n\nGib diese an, wenn du einen Fehlerbericht einreichst." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "Die installierte Version des Mods.\n\nGib sie an, wenn du einen Fehler meldest." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ReleaseChannel)), "Release-Kanal" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ReleaseChannel)), "" },

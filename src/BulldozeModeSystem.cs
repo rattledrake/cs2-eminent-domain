@@ -20,7 +20,7 @@ namespace ImminentDomain
         // The mode that applies to a building bulldozed right now.
         public BulldozeMode ActiveMode { get; private set; }
 
-        // Whether the player is bulldozing in a city, as opposed to the editor.
+        // Whether the mod is enabled and the player is bulldozing in a city, as opposed to the editor.
         public bool IsBulldozing { get; private set; }
 
         protected override void OnCreate()
@@ -43,7 +43,9 @@ namespace ImminentDomain
 
         protected override void OnUpdate()
         {
-            IsBulldozing = m_ToolSystem.actionMode.IsGame() && m_ToolSystem.activeTool == m_BulldozeToolSystem;
+            IsBulldozing = Mod.Settings.EnableMod
+                && m_ToolSystem.actionMode.IsGame()
+                && m_ToolSystem.activeTool == m_BulldozeToolSystem;
             m_SwapModeAction.shouldBeEnabled = IsBulldozing;
 
             bool shouldUnlock = !IsBulldozing || m_IsLockExpiring;

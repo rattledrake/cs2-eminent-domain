@@ -22,27 +22,41 @@ namespace ImminentDomain
                 { m_Setting.GetSettingsLocaleID(), "Imminent Domain" },
                 { m_Setting.GetBindingMapLocaleID(), "Imminent Domain" },
                 { m_Setting.GetOptionTabLocaleID(Setting.kTabGeneral), "Geral" },
-                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionBulldozing), "Demolição" },
+                { m_Setting.GetOptionTabLocaleID(Setting.kTabGameplay), "Jogabilidade" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionDefault), "Padrão" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionControls), "Controles" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionFairMarket), "Valor de mercado" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionImminentDomain), "Desapropriação" },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kSectionVersion), "Versão" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.EnableMod)), "Habilitar mod" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Habilitado**: o mod define quanto custa demolir edifícios privados e como a cidade reage.\n\n**Desabilitado**: a demolição funciona como no jogo base." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Modo padrão" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Como o buldôzer adquire edifícios privados quando você não está segurando a tecla do outro modo.\n\n**Valor de mercado**: pague aos proprietários o que o imóvel vale.\n\n**Desapropriação**: pague uma pequena taxa fixa, mas desagrade a cidade inteira." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Como o buldôzer adquire edifícios privados quando você não está segurando a tecla Trocar modo.\n\n**Valor de mercado**: pague aos proprietários o que o imóvel vale.\n\n**Desapropriação**: pague uma pequena taxa fixa, mas desagrade a cidade inteira." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Segurar para o outro modo" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Segure esta tecla ao demolir para usar o modo que não é o padrão." },
-                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Segurar para o outro modo" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Trocar modo" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Segure esta tecla ao demolir para usar o outro modo." },
+                { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Trocar modo de demolição" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Preço pelo valor de mercado" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Ajusta o custo do modo Valor de mercado. Em 100%, você paga um ano de aluguel multiplicado pelo nível do edifício." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Limitar penalidade por desapropriação" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**Habilitado**: a cidade nunca perde com desapropriações mais felicidade do que o limite da penalidade.\n\n**Desabilitado**: a perda de felicidade não tem limite." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Taxa de desapropriação" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "A taxa fixa por edifício desapropriado, seja qual for o seu valor." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Limite da penalidade" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "O máximo de felicidade que a cidade inteira pode perder de uma vez com desapropriações." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Penalidade de felicidade por desapropriação" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Quanta felicidade a cidade inteira perde por edifício desapropriado. O total nunca passa de 20 e cai pela metade a cada mês do jogo." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Escala de preço" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Ajusta quanto você paga aos proprietários para ficar com os edifícios sem desagradar a cidade.\n\nEm 100%, você paga um ano de aluguel multiplicado pelo nível do edifício." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Custo fixo" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Quanto você paga por cada edifício que desapropria." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Penalidade de felicidade dos cidadãos" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Quanta felicidade a cidade inteira perde por edifício que você desapropria. A perda cai pela metade a cada mês do jogo." },
                 { Setting.kAngerFactorLocaleID, "Uso de desapropriações" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "Versão" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "A versão instalada do mod.\n\nInclua esta informação ao registrar um relatório de erro." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "A versão instalada do mod.\n\nInclua esta informação ao relatar um erro." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ReleaseChannel)), "Canal de lançamento" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ReleaseChannel)), "" },
