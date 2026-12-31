@@ -41,6 +41,12 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Quanta felicità perde tutta la città per ogni edificio espropriato. Il totale non supera mai 20 e si dimezza a ogni mese di gioco." },
                 { Setting.kAngerFactorLocaleID, "Ricorso agli espropri" },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "Versione" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "La versione installata della mod.\n\nIncludi questa informazione quando segnali un bug." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ReleaseChannel)), "Canale di rilascio" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ReleaseChannel)), "" },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "Valore di mercato" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "Esproprio" },
             };

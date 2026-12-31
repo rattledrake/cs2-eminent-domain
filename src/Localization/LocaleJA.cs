@@ -41,6 +41,12 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "強制収用する建物1棟ごとに都市全体で低下する幸福度です。合計が20を超えることはなく、ゲーム内で1か月経つごとに半減します。" },
                 { Setting.kAngerFactorLocaleID, "強制収用の実施" },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "バージョン" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "インストールされているMODのバージョンです。\n\n不具合を報告する際に記載してください。" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ReleaseChannel)), "リリースチャンネル" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ReleaseChannel)), "" },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "市場価格" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "強制収用" },
             };

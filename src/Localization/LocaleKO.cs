@@ -41,6 +41,12 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "강제 수용하는 건물마다 도시 전체가 잃는 행복입니다. 합계는 20을 넘지 않으며, 게임 내 한 달이 지날 때마다 절반으로 줄어듭니다." },
                 { Setting.kAngerFactorLocaleID, "강제 수용 시행" },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "버전" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "설치된 모드의 버전입니다.\n\n버그를 신고할 때 이 정보를 포함해 주세요." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ReleaseChannel)), "릴리스 채널" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ReleaseChannel)), "" },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "시장 가격" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "강제 수용" },
             };

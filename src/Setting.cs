@@ -9,6 +9,7 @@ namespace ImminentDomain
     // The mod's page in the options menu.
     [FileLocation(nameof(ImminentDomain))]
     [SettingsUIKeyboardAction(kSwapModeAction)]
+    [SettingsUIGroupOrder(kSectionBulldozing, kSectionVersion)]
     public class Setting : ModSetting
     {
         // The options menu tab every setting is on.
@@ -16,6 +17,9 @@ namespace ImminentDomain
 
         // The settings that choose how the bulldozer behaves.
         public const string kSectionBulldozing = "Bulldozing";
+
+        // The read-only build details players include in bug reports.
+        public const string kSectionVersion = "Version";
 
         // Names the input action that is held to use the other mode.
         public const string kSwapModeAction = "SwapMode";
@@ -73,5 +77,18 @@ namespace ImminentDomain
         [SettingsUISlider(min = 0, max = 10, step = 1, unit = Unit.kInteger)]
         [SettingsUISection(kTabGeneral, kSectionBulldozing)]
         public int ImminentDomainPenalty { get; set; }
+
+        // Read-only, so players can confirm which build they're on when reporting issues.
+        [SettingsUISection(kTabGeneral, kSectionVersion)]
+        public string ModVersion => Mod.Version;
+
+        // Read-only, so players can tell a shipped Release build apart from a Debug one.
+        [SettingsUISection(kTabGeneral, kSectionVersion)]
+        public string ReleaseChannel =>
+#if DEBUG
+            "Debug";
+#else
+            "Release";
+#endif
     }
 }

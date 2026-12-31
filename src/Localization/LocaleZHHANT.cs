@@ -41,6 +41,12 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "每強制徵收一棟建築，整個城市損失的幸福指數。總損失不會超過20，並且每過一個遊戲月就會減半。" },
                 { Setting.kAngerFactorLocaleID, "實施強制徵收" },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "版本" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "目前安裝的模組版本。\n\n提交錯誤報告時請附上此資訊。" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ReleaseChannel)), "發布通道" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ReleaseChannel)), "" },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "市價" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "強制徵收" },
             };

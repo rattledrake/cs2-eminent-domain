@@ -41,6 +41,12 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Wie viel Zufriedenheit die ganze Stadt für jedes enteignete Gebäude verliert. Der Gesamtverlust steigt nie über 20 und halbiert sich mit jedem Monat im Spiel." },
                 { Setting.kAngerFactorLocaleID, "Einsatz von Enteignungen" },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "Version" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "Die installierte Version des Mods.\n\nGib diese an, wenn du einen Fehlerbericht einreichst." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ReleaseChannel)), "Release-Kanal" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ReleaseChannel)), "" },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "Marktwert" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "Enteignung" },
             };

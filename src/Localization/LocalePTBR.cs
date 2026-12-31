@@ -41,6 +41,12 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Quanta felicidade a cidade inteira perde por edifício desapropriado. O total nunca passa de 20 e cai pela metade a cada mês do jogo." },
                 { Setting.kAngerFactorLocaleID, "Uso de desapropriações" },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "Versão" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "A versão instalada do mod.\n\nInclua esta informação ao registrar um relatório de erro." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ReleaseChannel)), "Canal de lançamento" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ReleaseChannel)), "" },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "Valor de mercado" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "Desapropriação" },
             };
