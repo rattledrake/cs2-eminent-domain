@@ -49,8 +49,11 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "調整你向業主支付的金額，以便在不引起城市不滿的情況下徵收建築。\n\n設為100%時，需支付一年的租金。高於100%時，每購買一棟建築，整個城市還會獲得幸福指數。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonus)), "市民幸福指數獎勵" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonus)), "價格比例高於100%時，每購買一棟建築，整個城市獲得的幸福指數。增益每過一個遊戲月就會減半。" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonus)), "價格比例高於100%時，每購買一棟建築，整個城市獲得的幸福指數。" },
                 { Setting.kGoodwillFactorLocaleID, "知名公園或慷慨的土地收購" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonusDecaySpeed)), "獎勵衰減速度" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonusDecaySpeed)), "因慷慨收購獲得的幸福指數消退的速度。\n\n在100%時，增益每過一個遊戲月就會減半。\n在25%時，持續時間延長至四倍。\n在200%時，消退速度加快一倍。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapGenerousOfferBonus)), "限制獎勵" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapGenerousOfferBonus)), "**啟用**：城市因慷慨收購獲得的幸福指數永遠不會超過最大獎勵。\n\n**停用**：幸福指數增益沒有上限。" },
@@ -62,8 +65,11 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "每強制徵收一棟建築所支付的金額。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "市民幸福指數懲罰" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "每強制徵收一棟建築，整個城市損失的幸福指數。損失每過一個遊戲月就會減半。" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "每強制徵收一棟建築，整個城市損失的幸福指數。" },
                 { Setting.kAngerFactorLocaleID, "缺乏知名公園或實施強制徵收" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyDecaySpeed)), "懲罰衰減速度" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyDecaySpeed)), "因強制徵收損失的幸福指數恢復的速度。\n\n在100%時，損失每過一個遊戲月就會減半。\n在25%時，持續時間延長至四倍。\n在200%時，恢復速度加快一倍。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ShowPriceBreakdown)), "顯示價格明細" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ShowPriceBreakdown)), "**啟用**：按市價剷平時，游標處還會顯示價格的計算方式，方便你看出建築為何昂貴。\n\n**停用**：只顯示價格。" },

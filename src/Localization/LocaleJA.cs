@@ -49,8 +49,11 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "都市の不満を招かずに建物を取得するため、所有者に支払う金額を調整します。\n\n100%の場合、1年分の賃料を支払います。100%を超えると、建物を購入するたびに都市全体の幸福度も上がります。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonus)), "市民の幸福度ボーナス" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonus)), "価格倍率が100%を超える状態で建物を1棟購入するごとに都市全体で上昇する幸福度です。上昇分はゲーム内で1か月経つごとに半減します。" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonus)), "価格倍率が100%を超える状態で建物を1棟購入するごとに都市全体で上昇する幸福度です。" },
                 { Setting.kGoodwillFactorLocaleID, "有名な公園または寛大な用地買収" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonusDecaySpeed)), "ボーナスの減衰速度" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonusDecaySpeed)), "寛大な買収で得た幸福度が薄れていく速さです。\n\n100%では、ゲーム内で1か月経つごとに半減します。\n25%では4倍長く続きます。\n200%では2倍の速さで薄れます。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapGenerousOfferBonus)), "ボーナスを制限" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapGenerousOfferBonus)), "**有効**：寛大な買収で都市が得る幸福度は、最大ボーナスを超えません。\n\n**無効**：幸福度の上昇に上限はありません。" },
@@ -62,8 +65,11 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "強制収用する建物1棟ごとに支払う金額です。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "市民の幸福度ペナルティ" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "強制収用する建物1棟ごとに都市全体で低下する幸福度です。低下分はゲーム内で1か月経つごとに半減します。" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "強制収用する建物1棟ごとに都市全体で低下する幸福度です。" },
                 { Setting.kAngerFactorLocaleID, "有名な公園の不足または強制収用の実施" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyDecaySpeed)), "ペナルティの減衰速度" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyDecaySpeed)), "強制収用で低下した幸福度が回復していく速さです。\n\n100%では、低下分はゲーム内で1か月経つごとに半減します。\n25%では4倍長く続きます。\n200%では2倍の速さで回復します。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ShowPriceBreakdown)), "価格の内訳を表示" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ShowPriceBreakdown)), "**有効**：市場価格で撤去するとき、価格の計算方法もカーソルに表示され、建物が高くなる理由を確認できます。\n\n**無効**：価格のみが表示されます。" },

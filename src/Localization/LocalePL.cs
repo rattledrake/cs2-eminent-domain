@@ -49,8 +49,11 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Skaluje kwotę, którą płacisz właścicielom za przejęcie ich budynków bez gniewu miasta.\n\nPrzy 100% płacisz roczny czynsz. Powyżej 100% całe miasto zyskuje też zadowolenie za każdy kupiony budynek." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonus)), "Premia do zadowolenia mieszkańców" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonus)), "Ile zadowolenia zyskuje całe miasto za każdy budynek kupiony przy skali ceny powyżej 100%. Wzrost zmniejsza się o połowę z każdym miesiącem w grze." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonus)), "Ile zadowolenia zyskuje całe miasto za każdy budynek kupiony przy skali ceny powyżej 100%." },
                 { Setting.kGoodwillFactorLocaleID, "Renomowane parki lub hojne oferty za grunty" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonusDecaySpeed)), "Tempo wygasania premii" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonusDecaySpeed)), "Jak szybko wygasa zadowolenie zyskane dzięki hojnym ofertom.\n\nPrzy 100% zmniejsza się o połowę z każdym miesiącem w grze.\nPrzy 25% trwa cztery razy dłużej.\nPrzy 200% wygasa dwa razy szybciej." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapGenerousOfferBonus)), "Ogranicz premię" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapGenerousOfferBonus)), "**Włączone**: miasto nigdy nie zyskuje dzięki hojnym ofertom więcej zadowolenia, niż wynosi maksymalna premia.\n\n**Wyłączone**: wzrost zadowolenia nie ma limitu." },
@@ -62,8 +65,11 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Ile płacisz za każdy wywłaszczony budynek." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Spadek zadowolenia mieszkańców" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Ile zadowolenia traci całe miasto za każdy wywłaszczony budynek. Spadek zmniejsza się o połowę z każdym miesiącem w grze." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Ile zadowolenia traci całe miasto za każdy wywłaszczony budynek." },
                 { Setting.kAngerFactorLocaleID, "Brak renomowanych parków lub stosowanie wywłaszczeń" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyDecaySpeed)), "Tempo wygasania kary" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyDecaySpeed)), "Jak szybko wygasa spadek zadowolenia spowodowany wywłaszczeniami.\n\nPrzy 100% zmniejsza się o połowę z każdym miesiącem w grze.\nPrzy 25% trwa cztery razy dłużej.\nPrzy 200% wygasa dwa razy szybciej." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ShowPriceBreakdown)), "Pokaż rozbicie ceny" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ShowPriceBreakdown)), "**Włączone**: podczas wyburzania po wartości rynkowej kursor pokazuje też, jak obliczana jest cena, aby było widać, co podnosi cenę budynku.\n\n**Wyłączone**: wyświetlana jest tylko cena." },

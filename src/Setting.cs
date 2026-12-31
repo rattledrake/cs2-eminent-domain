@@ -52,6 +52,9 @@ namespace ImminentDomain
         // The same as the default maximum penalty.
         public const int kDefaultGenerousOfferBonusCap = 20;
 
+        // Halves each in-game month, so the city soon forgets.
+        public const int kDefaultGenerousOfferBonusDecaySpeed = 100;
+
         // Cheap next to the fair market price of most buildings.
         public const int kDefaultImminentDomainFee = 10000;
 
@@ -63,6 +66,9 @@ namespace ImminentDomain
 
         // Enough for about five buildings at the default penalty.
         public const int kDefaultImminentDomainPenaltyCap = 20;
+
+        // Halves each in-game month, so the city forgives in time.
+        public const int kDefaultImminentDomainPenaltyDecaySpeed = 100;
 
         // Creates the settings with their shipped defaults.
         public Setting(IMod mod) : base(mod)
@@ -78,10 +84,12 @@ namespace ImminentDomain
             ShowPriceBreakdown = kDefaultShowPriceBreakdown;
             FairMarketPricePercent = kDefaultFairMarketPricePercent;
             GenerousOfferBonus = kDefaultGenerousOfferBonus;
+            GenerousOfferBonusDecaySpeed = kDefaultGenerousOfferBonusDecaySpeed;
             CapGenerousOfferBonus = kDefaultCapGenerousOfferBonus;
             GenerousOfferBonusCap = kDefaultGenerousOfferBonusCap;
             ImminentDomainFee = kDefaultImminentDomainFee;
             ImminentDomainPenalty = kDefaultImminentDomainPenalty;
+            ImminentDomainPenaltyDecaySpeed = kDefaultImminentDomainPenaltyDecaySpeed;
             CapImminentDomainPenalty = kDefaultCapImminentDomainPenalty;
             ImminentDomainPenaltyCap = kDefaultImminentDomainPenaltyCap;
         }
@@ -125,6 +133,11 @@ namespace ImminentDomain
         [SettingsUISection(kTabGameplay, kSectionFairMarket)]
         public int GenerousOfferBonus { get; set; }
 
+        // How quickly the happiness gained from generous offers wears off, from 4x slower to 2x faster than normal.
+        [SettingsUISlider(min = 25, max = 200, step = 25, unit = Unit.kPercentage)]
+        [SettingsUISection(kTabGameplay, kSectionFairMarket)]
+        public int GenerousOfferBonusDecaySpeed { get; set; }
+
         // Whether the city's total happiness gain from generous offers is held at a maximum.
         [SettingsUISection(kTabGameplay, kSectionFairMarket)]
         public bool CapGenerousOfferBonus { get; set; }
@@ -144,6 +157,11 @@ namespace ImminentDomain
         [SettingsUISlider(min = 0, max = 10, step = 1, unit = Unit.kInteger)]
         [SettingsUISection(kTabGameplay, kSectionImminentDomain)]
         public int ImminentDomainPenalty { get; set; }
+
+        // How quickly the happiness lost to Imminent Domain wears off, from 4x slower to 2x faster than normal.
+        [SettingsUISlider(min = 25, max = 200, step = 25, unit = Unit.kPercentage)]
+        [SettingsUISection(kTabGameplay, kSectionImminentDomain)]
+        public int ImminentDomainPenaltyDecaySpeed { get; set; }
 
         // Whether the city's total happiness loss from Imminent Domain is held at a maximum.
         [SettingsUISection(kTabGameplay, kSectionImminentDomain)]

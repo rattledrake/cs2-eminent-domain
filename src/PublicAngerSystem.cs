@@ -11,8 +11,11 @@ namespace ImminentDomain
     // Shifts happiness across the city after private buildings are taken or bought generously, until people move on.
     public partial class PublicAngerSystem : GameSystemBase, IDefaultSerializable, ISerializable
     {
-        // How many in-game days it takes for anger or goodwill to halve.
+        // How many in-game days it takes for anger or goodwill to halve at 100% decay speed.
         private const float kHalfLifeDays = 1f;
+
+        // The slowest decay speed honored, so a hand-edited settings file can't stop moods from fading.
+        private const int kMinDecaySpeedPercent = 25;
 
         // A mood this weak has no visible effect, so it is treated as over.
         private const float kMinMood = 0.05f;
@@ -89,8 +92,8 @@ namespace ImminentDomain
 
         protected override void OnUpdate()
         {
-            Anger = CapAnger(GetDecayedMood(Anger));
-            Goodwill = CapGoodwill(GetDecayedMood(Goodwill));
+            Anger = CapAnger(GetDecayedMood(Anger, Mod.Settings.ImminentDomainPenaltyDecaySpeed));
+            Goodwill = CapGoodwill(GetDecayedMood(Goodwill, Mod.Settings.GenerousOfferBonusDecaySpeed));
 
             bool hasMood = Anger > 0f || Goodwill > 0f;
             bool shouldApply = Mod.Settings.EnableMod && hasMood && EntityManager.HasBuffer<CityModifier>(m_CitySystem.City);
@@ -110,10 +113,11 @@ namespace ImminentDomain
             return Mod.Settings.CapGenerousOfferBonus ? math.min(goodwill, Mod.Settings.GenerousOfferBonusCap) : goodwill;
         }
 
-        private static float GetDecayedMood(float mood)
+        private static float GetDecayedMood(float mood, int decaySpeedPercent)
         {
             float elapsedDays = (float)kUpdateInterval / TimeSystem.kTicksPerDay;
-            float decayed = mood * (float)Math.Pow(0.5, elapsedDays / kHalfLifeDays);
+            float halfLifeDays = kHalfLifeDays * 100f / math.max(decaySpeedPercent, kMinDecaySpeedPercent);
+            float decayed = mood * (float)Math.Pow(0.5, elapsedDays / halfLifeDays);
 
             return decayed < kMinMood ? 0f : decayed;
         }

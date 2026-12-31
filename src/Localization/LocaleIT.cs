@@ -49,8 +49,11 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Regola quanto paghi ai proprietari per prendere i loro edifici senza scontentare la città.\n\nAl 100%, paghi un anno di affitto. Oltre il 100%, tutta la città guadagna anche felicità per ogni edificio che compri." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonus)), "Bonus di felicità dei cittadini" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonus)), "Quanta felicità guadagna tutta la città per ogni edificio che compri con una scala del prezzo superiore al 100%. Il guadagno si dimezza a ogni mese di gioco." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonus)), "Quanta felicità guadagna tutta la città per ogni edificio che compri con una scala del prezzo superiore al 100%." },
                 { Setting.kGoodwillFactorLocaleID, "Parchi rinomati o offerte generose per i terreni" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonusDecaySpeed)), "Velocità di attenuazione del bonus" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonusDecaySpeed)), "Quanto rapidamente svanisce la felicità guadagnata con le offerte generose.\n\nAl 100%, si dimezza a ogni mese di gioco.\nAl 25%, dura quattro volte di più.\nAl 200%, svanisce due volte più in fretta." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapGenerousOfferBonus)), "Limita bonus" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapGenerousOfferBonus)), "**Attivata**: la città non guadagna mai con le offerte generose più felicità del bonus massimo.\n\n**Disattivata**: l'aumento di felicità non ha limiti." },
@@ -62,8 +65,11 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Quanto paghi per ogni edificio che espropri." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Penalità di felicità dei cittadini" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Quanta felicità perde tutta la città per ogni edificio che espropri. La perdita si dimezza a ogni mese di gioco." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Quanta felicità perde tutta la città per ogni edificio che espropri." },
                 { Setting.kAngerFactorLocaleID, "Mancanza di parchi rinomati o ricorso agli espropri" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyDecaySpeed)), "Velocità di attenuazione della penalità" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyDecaySpeed)), "Quanto rapidamente svanisce la perdita di felicità causata dagli espropri.\n\nAl 100%, si dimezza a ogni mese di gioco.\nAl 25%, dura quattro volte di più.\nAl 200%, svanisce due volte più in fretta." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ShowPriceBreakdown)), "Mostra dettaglio del prezzo" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ShowPriceBreakdown)), "**Attivata**: quando demolisci a valore di mercato, il cursore mostra anche come viene calcolato il prezzo, così puoi vedere cosa rende costoso un edificio.\n\n**Disattivata**: viene mostrato solo il prezzo." },
