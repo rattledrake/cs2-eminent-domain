@@ -39,10 +39,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Halte diese Taste beim Planieren, um den anderen Modus zu verwenden." },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Planiermodus wechseln" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Zufriedenheitsverlust bei Enteignung begrenzen" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**Aktiviert**: Die Stadt verliert durch Enteignung nie mehr Zufriedenheit als die Obergrenze.\n\n**Deaktiviert**: Der Zufriedenheitsverlust hat keine Grenze." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Verlust begrenzen" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**Aktiviert**: Die Stadt verliert durch Enteignung nie mehr Zufriedenheit als der maximale Verlust erlaubt.\n\n**Deaktiviert**: Der Zufriedenheitsverlust hat keine Grenze." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Obergrenze" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Maximaler Verlust" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Wie viel Zufriedenheit die ganze Stadt durch Enteignung höchstens auf einmal verlieren kann." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Preisfaktor" },

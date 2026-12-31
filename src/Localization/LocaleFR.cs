@@ -39,10 +39,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Maintenez cette touche pendant la démolition pour utiliser l'autre mode." },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Changer de mode de démolition" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Plafonner la pénalité d'expropriation" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**Activé** : la ville ne perd jamais plus de bonheur à cause des expropriations que le plafond de pénalité.\n\n**Désactivé** : la perte de bonheur n'a pas de limite." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Plafonner la pénalité" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**Activé** : la ville ne perd jamais plus de bonheur à cause des expropriations que la pénalité maximale.\n\n**Désactivé** : la perte de bonheur n'a pas de limite." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Plafond de pénalité" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Pénalité maximale" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Le bonheur maximal que toute la ville peut perdre à la fois à cause des expropriations." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Échelle de prix" },

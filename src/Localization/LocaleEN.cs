@@ -39,10 +39,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Hold this key while bulldozing to use the other mode." },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Swap Bulldozing Mode" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Cap Imminent Domain Penalty" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**Enabled**: the city never loses more happiness from Imminent Domain than the Penalty Cap.\n\n**Disabled**: the happiness loss has no limit." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Cap Penalty" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**Enabled**: the city never loses more happiness from Imminent Domain than the Max Penalty.\n\n**Disabled**: the happiness loss has no limit." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Penalty Cap" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Max Penalty" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "The most happiness the whole city can lose from Imminent Domain at once." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Price Scale" },

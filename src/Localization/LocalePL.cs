@@ -39,10 +39,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Przytrzymaj ten klawisz podczas wyburzania, aby użyć drugiego trybu." },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Zmień tryb wyburzania" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Ogranicz karę za wywłaszczenie" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**Włączone**: miasto nigdy nie traci przez wywłaszczenia więcej zadowolenia, niż wynosi limit kary.\n\n**Wyłączone**: spadek zadowolenia nie ma limitu." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Ogranicz karę" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**Włączone**: miasto nigdy nie traci przez wywłaszczenia więcej zadowolenia, niż wynosi maksymalna kara.\n\n**Wyłączone**: spadek zadowolenia nie ma limitu." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Limit kary" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Maksymalna kara" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Największy spadek zadowolenia, jaki całe miasto może naraz ponieść przez wywłaszczenia." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Skala ceny" },

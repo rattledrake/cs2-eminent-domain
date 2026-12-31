@@ -39,10 +39,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Удерживайте эту клавишу при сносе, чтобы использовать другой режим." },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Сменить режим сноса" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Ограничить штраф за изъятие" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**Включено**: город никогда не теряет из-за изъятий больше довольства, чем предел штрафа.\n\n**Выключено**: потеря довольства не ограничена." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Ограничить штраф" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**Включено**: город никогда не теряет из-за изъятий больше довольства, чем максимальный штраф.\n\n**Выключено**: потеря довольства не ограничена." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Предел штрафа" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Максимальный штраф" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Наибольшая потеря довольства, которую весь город может понести из-за изъятий за один раз." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Множитель цены" },

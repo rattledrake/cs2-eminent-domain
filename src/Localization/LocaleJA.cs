@@ -39,10 +39,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "撤去中にこのキーを押し続けると、もう一方のモードを使用します。" },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "撤去モードを切替" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "強制収用のペナルティを制限" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**有効**：強制収用で都市が失う幸福度は、ペナルティ上限を超えません。\n\n**無効**：幸福度の低下に上限はありません。" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "ペナルティを制限" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**有効**：強制収用で都市が失う幸福度は、最大ペナルティを超えません。\n\n**無効**：幸福度の低下に上限はありません。" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "ペナルティ上限" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "最大ペナルティ" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "強制収用によって都市全体が一度に失う幸福度の最大値です。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "価格倍率" },

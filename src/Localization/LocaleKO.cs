@@ -39,10 +39,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "철거할 때 이 키를 누르고 있으면 다른 모드를 사용합니다." },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "철거 모드 전환" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "강제 수용 페널티 제한" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**활성화**: 강제 수용으로 도시가 잃는 행복이 페널티 상한을 넘지 않습니다.\n\n**비활성화**: 행복 감소에 제한이 없습니다." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "페널티 제한" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**활성화**: 강제 수용으로 도시가 잃는 행복이 최대 페널티를 넘지 않습니다.\n\n**비활성화**: 행복 감소에 제한이 없습니다." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "페널티 상한" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "최대 페널티" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "강제 수용으로 도시 전체가 한 번에 잃을 수 있는 최대 행복입니다." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "가격 배율" },

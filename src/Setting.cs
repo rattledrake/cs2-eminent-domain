@@ -67,7 +67,6 @@ namespace ImminentDomain
             ImminentDomainPenaltyCap = kDefaultImminentDomainPenaltyCap;
         }
 
-        // Whether the mod sets bulldozing costs and angers the city, instead of the base game's behavior.
         [SettingsUISection(kTabGeneral, kSectionDefault)]
         public bool EnableMod { get; set; }
 
@@ -93,23 +92,13 @@ namespace ImminentDomain
             "Release";
 #endif
 
-        // Whether the city's total happiness loss from Imminent Domain is held at a maximum.
-        [SettingsUISection(kTabGameplay, kSectionDefault)]
-        public bool CapImminentDomainPenalty { get; set; }
-
-        // The most happiness the city can lose from Imminent Domain while the cap is on.
-        [SettingsUISlider(min = 2, max = 100, step = 5, unit = Unit.kInteger)]
-        [SettingsUISection(kTabGameplay, kSectionDefault)]
-        [SettingsUIDisableByCondition(typeof(Setting), nameof(CapImminentDomainPenalty), true)]
-        public int ImminentDomainPenaltyCap { get; set; }
-
         // Scales the Fair Market price of every building.
-        [SettingsUISlider(min = 5, max = 200, step = 5, unit = Unit.kPercentage)]
+        [SettingsUISlider(min = 0, max = 300, step = 5, unit = Unit.kPercentage)]
         [SettingsUISection(kTabGameplay, kSectionFairMarket)]
         public int FairMarketPricePercent { get; set; }
 
         // What Imminent Domain costs for each building, whatever it is worth.
-        [SettingsUISlider(min = 0, max = 100000, step = 1000, unit = Unit.kMoney)]
+        [SettingsUISlider(min = 0, max = 250000, step = 2500, unit = Unit.kMoney)]
         [SettingsUISection(kTabGameplay, kSectionImminentDomain)]
         public int ImminentDomainFee { get; set; }
 
@@ -117,5 +106,15 @@ namespace ImminentDomain
         [SettingsUISlider(min = 0, max = 10, step = 1, unit = Unit.kInteger)]
         [SettingsUISection(kTabGameplay, kSectionImminentDomain)]
         public int ImminentDomainPenalty { get; set; }
+
+        // Whether the city's total happiness loss from Imminent Domain is held at a maximum.
+        [SettingsUISection(kTabGameplay, kSectionImminentDomain)]
+        public bool CapImminentDomainPenalty { get; set; }
+
+        // The most happiness the city can lose from Imminent Domain while the cap is on.
+        [SettingsUISlider(min = 0, max = 100, step = 5, unit = Unit.kInteger)]
+        [SettingsUISection(kTabGameplay, kSectionImminentDomain)]
+        [SettingsUIDisableByCondition(typeof(Setting), nameof(CapImminentDomainPenalty), true)]
+        public int ImminentDomainPenaltyCap { get; set; }
     }
 }

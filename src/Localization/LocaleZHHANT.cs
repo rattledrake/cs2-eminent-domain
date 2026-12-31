@@ -39,10 +39,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "剷平建築時按住此鍵，即可使用另一模式。" },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "切換剷平模式" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "限制強制徵收懲罰" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**啟用**：城市因強制徵收損失的幸福指數永遠不會超過懲罰上限。\n\n**停用**：幸福指數損失沒有上限。" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "限制懲罰" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**啟用**：城市因強制徵收損失的幸福指數永遠不會超過最大懲罰。\n\n**停用**：幸福指數損失沒有上限。" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "懲罰上限" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "最大懲罰" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "整個城市在同一時間因強制徵收最多損失的幸福指數。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "價格比例" },

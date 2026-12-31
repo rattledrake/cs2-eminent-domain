@@ -39,10 +39,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Tieni premuto questo tasto durante la demolizione per usare l'altra modalità." },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Cambia modalità di demolizione" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Limita penalità per esproprio" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**Attivata**: la città non perde mai per gli espropri più felicità del limite della penalità.\n\n**Disattivata**: la perdita di felicità non ha limiti." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Limita penalità" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapImminentDomainPenalty)), "**Attivata**: la città non perde mai per gli espropri più felicità della penalità massima.\n\n**Disattivata**: la perdita di felicità non ha limiti." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Limite della penalità" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Penalità massima" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "La felicità massima che tutta la città può perdere per gli espropri in un dato momento." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Scala del prezzo" },
