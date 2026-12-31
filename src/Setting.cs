@@ -25,8 +25,11 @@ namespace ImminentDomain
         // Names the input action that is held to use the other mode.
         public const string kSwapModeAction = "SwapMode";
 
-        // The game's own text for low park pride, which only happens because of this mod.
+        // The game's own text for low park pride, which Imminent Domain shares with any future use by the game.
         public const string kAngerFactorLocaleID = "Common.HAPPINESS_FACTOR_NEGATIVE[ParkPride]";
+
+        // The game's own text for high park pride, which generous offers now share with renowned parks.
+        public const string kGoodwillFactorLocaleID = "Common.HAPPINESS_FACTOR_POSITIVE[ParkPride]";
 
         // On, so the mod works as soon as it is installed.
         public const bool kDefaultEnableMod = true;
@@ -39,6 +42,15 @@ namespace ImminentDomain
 
         // Charges exactly what the property is valued at.
         public const int kDefaultFairMarketPricePercent = 100;
+
+        // Half the default penalty, so paying extra is a gentler lever than taking.
+        public const int kDefaultGenerousOfferBonus = 2;
+
+        // Capped, so overpaying can't keep the city happy for good.
+        public const bool kDefaultCapGenerousOfferBonus = true;
+
+        // The same as the default maximum penalty.
+        public const int kDefaultGenerousOfferBonusCap = 20;
 
         // Cheap next to the fair market price of most buildings.
         public const int kDefaultImminentDomainFee = 10000;
@@ -65,6 +77,9 @@ namespace ImminentDomain
             DefaultMode = kDefaultMode;
             ShowPriceBreakdown = kDefaultShowPriceBreakdown;
             FairMarketPricePercent = kDefaultFairMarketPricePercent;
+            GenerousOfferBonus = kDefaultGenerousOfferBonus;
+            CapGenerousOfferBonus = kDefaultCapGenerousOfferBonus;
+            GenerousOfferBonusCap = kDefaultGenerousOfferBonusCap;
             ImminentDomainFee = kDefaultImminentDomainFee;
             ImminentDomainPenalty = kDefaultImminentDomainPenalty;
             CapImminentDomainPenalty = kDefaultCapImminentDomainPenalty;
@@ -104,6 +119,21 @@ namespace ImminentDomain
         [SettingsUISlider(min = 0, max = 300, step = 5, unit = Unit.kPercentage)]
         [SettingsUISection(kTabGameplay, kSectionFairMarket)]
         public int FairMarketPricePercent { get; set; }
+
+        // Happiness points the whole city gains for each building bought with a Price Scale above 100%.
+        [SettingsUISlider(min = 0, max = 10, step = 1, unit = Unit.kInteger)]
+        [SettingsUISection(kTabGameplay, kSectionFairMarket)]
+        public int GenerousOfferBonus { get; set; }
+
+        // Whether the city's total happiness gain from generous offers is held at a maximum.
+        [SettingsUISection(kTabGameplay, kSectionFairMarket)]
+        public bool CapGenerousOfferBonus { get; set; }
+
+        // The most happiness the city can gain from generous offers while the cap is on.
+        [SettingsUISlider(min = 0, max = 100, step = 5, unit = Unit.kInteger)]
+        [SettingsUISection(kTabGameplay, kSectionFairMarket)]
+        [SettingsUIDisableByCondition(typeof(Setting), nameof(CapGenerousOfferBonus), true)]
+        public int GenerousOfferBonusCap { get; set; }
 
         // What Imminent Domain costs for each building, whatever it is worth.
         [SettingsUISlider(min = 0, max = 250000, step = 2500, unit = Unit.kMoney)]

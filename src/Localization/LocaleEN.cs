@@ -46,14 +46,24 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "The most happiness the whole city can lose from Imminent Domain at once." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Price Scale" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Scales what you pay owners to take their buildings without upsetting the city.\n\nAt 100%, you pay one year of rent." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Scales what you pay owners to take their buildings without upsetting the city.\n\nAt 100%, you pay one year of rent. Above 100%, the whole city also gains happiness for each building you buy." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonus)), "Citizen Happiness Bonus" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonus)), "How much happiness the whole city gains for each building you buy with a Price Scale above 100%. The gain halves with each in-game month." },
+                { Setting.kGoodwillFactorLocaleID, "Renowned parks or generous land offers" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapGenerousOfferBonus)), "Cap Bonus" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapGenerousOfferBonus)), "**Enabled**: the city never gains more happiness from generous offers than the Max Bonus.\n\n**Disabled**: the happiness gain has no limit." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonusCap)), "Max Bonus" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonusCap)), "The most happiness the whole city can gain from generous offers at once." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Flat Cost" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "What you pay for each building you take with Imminent Domain." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Citizen Happiness Penalty" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "How much happiness the whole city loses for each building you take with Imminent Domain. The loss halves with each in-game month." },
-                { Setting.kAngerFactorLocaleID, "Use of Imminent Domain" },
+                { Setting.kAngerFactorLocaleID, "Lack of renowned parks or use of Imminent Domain" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ShowPriceBreakdown)), "Show Price Breakdown" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ShowPriceBreakdown)), "**Enabled**: while bulldozing at Fair Market price, the cursor also shows how the price is worked out, so you can see what makes a building expensive.\n\n**Disabled**: only the price is shown." },

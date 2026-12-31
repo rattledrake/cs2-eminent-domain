@@ -46,14 +46,24 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "整个城市在同一时间因强制征收最多损失的幸福感。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "价格比例" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "调整你向业主支付的金额，以便在不引起城市不满的情况下征收建筑。\n\n设为100%时，需支付一年的租金。" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "调整你向业主支付的金额，以便在不引起城市不满的情况下征收建筑。\n\n设为100%时，需支付一年的租金。高于100%时，每购买一栋建筑，整个城市还会获得幸福感。" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonus)), "市民幸福感奖励" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonus)), "价格比例高于100%时，每购买一栋建筑，整个城市获得的幸福感。增益每过一个游戏月就会减半。" },
+                { Setting.kGoodwillFactorLocaleID, "知名公园或慷慨的土地收购" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapGenerousOfferBonus)), "限制奖励" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapGenerousOfferBonus)), "**启用**：城市因慷慨收购获得的幸福感永远不会超过最大奖励。\n\n**禁用**：幸福感增益没有上限。" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonusCap)), "最大奖励" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonusCap)), "整个城市在同一时间因慷慨收购最多获得的幸福感。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "固定费用" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "每强制征收一栋建筑所支付的金额。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "市民幸福感惩罚" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "每强制征收一栋建筑，整个城市损失的幸福感。损失每过一个游戏月就会减半。" },
-                { Setting.kAngerFactorLocaleID, "实施强制征收" },
+                { Setting.kAngerFactorLocaleID, "缺乏知名公园或实施强制征收" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ShowPriceBreakdown)), "显示价格明细" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ShowPriceBreakdown)), "**启用**：按市场价铲平时，光标处还会显示价格的计算方式，方便你看出建筑为何昂贵。\n\n**禁用**：只显示价格。" },

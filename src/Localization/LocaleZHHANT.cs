@@ -46,14 +46,24 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "整個城市在同一時間因強制徵收最多損失的幸福指數。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "價格比例" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "調整你向業主支付的金額，以便在不引起城市不滿的情況下徵收建築。\n\n設為100%時，需支付一年的租金。" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "調整你向業主支付的金額，以便在不引起城市不滿的情況下徵收建築。\n\n設為100%時，需支付一年的租金。高於100%時，每購買一棟建築，整個城市還會獲得幸福指數。" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonus)), "市民幸福指數獎勵" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonus)), "價格比例高於100%時，每購買一棟建築，整個城市獲得的幸福指數。增益每過一個遊戲月就會減半。" },
+                { Setting.kGoodwillFactorLocaleID, "知名公園或慷慨的土地收購" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapGenerousOfferBonus)), "限制獎勵" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapGenerousOfferBonus)), "**啟用**：城市因慷慨收購獲得的幸福指數永遠不會超過最大獎勵。\n\n**停用**：幸福指數增益沒有上限。" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonusCap)), "最大獎勵" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonusCap)), "整個城市在同一時間因慷慨收購最多獲得的幸福指數。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "固定費用" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "每強制徵收一棟建築所支付的金額。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "市民幸福指數懲罰" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "每強制徵收一棟建築，整個城市損失的幸福指數。損失每過一個遊戲月就會減半。" },
-                { Setting.kAngerFactorLocaleID, "實施強制徵收" },
+                { Setting.kAngerFactorLocaleID, "缺乏知名公園或實施強制徵收" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ShowPriceBreakdown)), "顯示價格明細" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ShowPriceBreakdown)), "**啟用**：按市價剷平時，游標處還會顯示價格的計算方式，方便你看出建築為何昂貴。\n\n**停用**：只顯示價格。" },

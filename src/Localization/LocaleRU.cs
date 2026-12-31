@@ -46,14 +46,24 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Наибольшая потеря довольства, которую весь город может понести из-за изъятий за один раз." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Множитель цены" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Изменяет сумму, которую вы платите владельцам, чтобы забрать их здания, не вызывая недовольства города.\n\nПри 100% вы платите годовую арендную плату." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Изменяет сумму, которую вы платите владельцам, чтобы забрать их здания, не вызывая недовольства города.\n\nПри 100% вы платите годовую арендную плату. Выше 100% весь город также получает довольство за каждое купленное здание." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonus)), "Бонус довольства жителей" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonus)), "Сколько довольства получает весь город за каждое здание, купленное при множителе цены выше 100%. Прирост уменьшается вдвое с каждым игровым месяцем." },
+                { Setting.kGoodwillFactorLocaleID, "Знаменитые парки или щедрые предложения за землю" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapGenerousOfferBonus)), "Ограничить бонус" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapGenerousOfferBonus)), "**Включено**: город никогда не получает от щедрых предложений больше довольства, чем максимальный бонус.\n\n**Выключено**: рост довольства не ограничен." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonusCap)), "Максимальный бонус" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonusCap)), "Наибольший рост довольства, который весь город может получить от щедрых предложений за один раз." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Фиксированная плата" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Сколько вы платите за каждое изъятое здание." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Потеря довольства жителей" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Сколько довольства теряет весь город за каждое изъятое здание. Потеря уменьшается вдвое с каждым игровым месяцем." },
-                { Setting.kAngerFactorLocaleID, "Применение принудительного изъятия" },
+                { Setting.kAngerFactorLocaleID, "Недостаток знаменитых парков или применение принудительного изъятия" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ShowPriceBreakdown)), "Показывать расчёт цены" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ShowPriceBreakdown)), "**Включено**: при сносе по рыночной цене у курсора также показывается, как складывается цена, чтобы было видно, что делает здание дорогим.\n\n**Выключено**: показывается только цена." },

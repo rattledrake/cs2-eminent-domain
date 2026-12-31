@@ -8,22 +8,28 @@ using Unity.Mathematics;
 
 namespace ImminentDomain
 {
-    // Lowers happiness across the city after Imminent Domain is used, until people get over it.
+    // Shifts happiness across the city after private buildings are taken or bought generously, until people move on.
     public partial class PublicAngerSystem : GameSystemBase, IDefaultSerializable, ISerializable
     {
-        // How many in-game days it takes for the anger to halve.
+        // How many in-game days it takes for anger or goodwill to halve.
         private const float kHalfLifeDays = 1f;
 
-        // Anger this low has no visible effect, so it is treated as over.
-        private const float kMinAnger = 0.05f;
+        // A mood this weak has no visible effect, so it is treated as over.
+        private const float kMinMood = 0.05f;
 
         private const int kUpdateInterval = 256;
-        private const int kSaveVersion = 1;
+        private const int kSaveVersion = 2;
+
+        // The first save version that includes goodwill.
+        private const int kGoodwillSaveVersion = 2;
 
         private CitySystem m_CitySystem;
 
         // Happiness points the city is currently losing.
         public float Anger { get; private set; }
+
+        // Happiness points the city is currently gaining.
+        public float Goodwill { get; private set; }
 
         // Matches how often the game recalculates city modifiers.
         public override int GetUpdateInterval(SystemUpdatePhase phase)
@@ -37,25 +43,41 @@ namespace ImminentDomain
             Anger = CapAnger(Anger + buildingCount * Mod.Settings.ImminentDomainPenalty);
         }
 
-        // Saves the anger with the city.
+        // Pleases the city over buildings that were just bought for more than they are worth.
+        public void AddGenerousPurchases(int buildingCount)
+        {
+            Goodwill = CapGoodwill(Goodwill + buildingCount * Mod.Settings.GenerousOfferBonus);
+        }
+
+        // Saves the city's mood with the city.
         public void Serialize<TWriter>(TWriter writer) where TWriter : IWriter
         {
             writer.Write(kSaveVersion);
             writer.Write(Anger);
+            writer.Write(Goodwill);
         }
 
-        // Restores the anger saved with the city.
+        // Restores the city's mood saved with the city.
         public void Deserialize<TReader>(TReader reader) where TReader : IReader
         {
-            reader.Read(out int _);
+            reader.Read(out int version);
             reader.Read(out float anger);
             Anger = CapAnger(math.max(anger, 0f));
+
+            float goodwill = 0f;
+            if (version >= kGoodwillSaveVersion)
+            {
+                reader.Read(out goodwill);
+            }
+
+            Goodwill = CapGoodwill(math.max(goodwill, 0f));
         }
 
-        // Starts a city that has no saved anger with none.
+        // Starts a city that has no saved mood with none.
         public void SetDefaults(Context context)
         {
             Anger = 0f;
+            Goodwill = 0f;
         }
 
         protected override void OnCreate()
@@ -67,12 +89,14 @@ namespace ImminentDomain
 
         protected override void OnUpdate()
         {
-            Anger = CapAnger(GetDecayedAnger());
+            Anger = CapAnger(GetDecayedMood(Anger));
+            Goodwill = CapGoodwill(GetDecayedMood(Goodwill));
 
-            bool shouldApply = Mod.Settings.EnableMod && Anger > 0f && EntityManager.HasBuffer<CityModifier>(m_CitySystem.City);
+            bool hasMood = Anger > 0f || Goodwill > 0f;
+            bool shouldApply = Mod.Settings.EnableMod && hasMood && EntityManager.HasBuffer<CityModifier>(m_CitySystem.City);
             if (shouldApply)
             {
-                ApplyAnger();
+                ApplyMood();
             }
         }
 
@@ -81,20 +105,26 @@ namespace ImminentDomain
             return Mod.Settings.CapImminentDomainPenalty ? math.min(anger, Mod.Settings.ImminentDomainPenaltyCap) : anger;
         }
 
-        private float GetDecayedAnger()
+        private static float CapGoodwill(float goodwill)
         {
-            float elapsedDays = (float)kUpdateInterval / TimeSystem.kTicksPerDay;
-            float anger = Anger * (float)Math.Pow(0.5, elapsedDays / kHalfLifeDays);
-
-            return anger < kMinAnger ? 0f : anger;
+            return Mod.Settings.CapGenerousOfferBonus ? math.min(goodwill, Mod.Settings.GenerousOfferBonusCap) : goodwill;
         }
 
-        private void ApplyAnger()
+        private static float GetDecayedMood(float mood)
+        {
+            float elapsedDays = (float)kUpdateInterval / TimeSystem.kTicksPerDay;
+            float decayed = mood * (float)Math.Pow(0.5, elapsedDays / kHalfLifeDays);
+
+            return decayed < kMinMood ? 0f : decayed;
+        }
+
+        private void ApplyMood()
         {
             /*
                 The game clears and rebuilds these modifiers itself, so this never adds up over time.
-                Park pride is the only modifier that changes the wellbeing of every resident directly.
-                Happiness is the average of wellbeing and health, so wellbeing has to drop twice as far.
+                Park pride is the only modifier that changes the wellbeing of every resident by the same amount.
+                Happiness is the average of wellbeing and health, so wellbeing has to move twice as far.
+                The game works out and caps its own park pride first, so the mod's caps never touch it.
             */
             DynamicBuffer<CityModifier> modifiers = EntityManager.GetBuffer<CityModifier>(m_CitySystem.City);
             int index = (int)CityModifierType.ParkPride;
@@ -104,7 +134,7 @@ namespace ImminentDomain
             }
 
             CityModifier modifier = modifiers[index];
-            modifier.m_Delta.x -= 2f * Anger;
+            modifier.m_Delta.x += 2f * (Goodwill - Anger);
             modifiers[index] = modifier;
         }
     }

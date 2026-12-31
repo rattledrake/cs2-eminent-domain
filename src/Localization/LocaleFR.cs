@@ -46,14 +46,24 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Le bonheur maximal que toute la ville peut perdre à la fois à cause des expropriations." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Échelle de prix" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Ajuste ce que vous payez aux propriétaires pour prendre leurs bâtiments sans mécontenter la ville.\n\nÀ 100 %, vous payez un an de loyer." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Ajuste ce que vous payez aux propriétaires pour prendre leurs bâtiments sans mécontenter la ville.\n\nÀ 100 %, vous payez un an de loyer. Au-delà de 100 %, toute la ville gagne aussi du bonheur pour chaque bâtiment acheté." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonus)), "Bonus de bonheur des citoyens" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonus)), "Le bonheur que gagne toute la ville pour chaque bâtiment acheté avec une échelle de prix supérieure à 100 %. Le gain diminue de moitié à chaque mois de jeu." },
+                { Setting.kGoodwillFactorLocaleID, "Parcs renommés ou offres foncières généreuses" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapGenerousOfferBonus)), "Plafonner le bonus" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapGenerousOfferBonus)), "**Activé** : la ville ne gagne jamais plus de bonheur grâce aux offres généreuses que le bonus maximal.\n\n**Désactivé** : le gain de bonheur n'a pas de limite." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonusCap)), "Bonus maximal" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonusCap)), "Le bonheur maximal que toute la ville peut gagner à la fois grâce aux offres généreuses." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Coût forfaitaire" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Ce que vous payez pour chaque bâtiment exproprié." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Pénalité de bonheur des citoyens" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Le bonheur que perd toute la ville pour chaque bâtiment exproprié. La perte diminue de moitié à chaque mois de jeu." },
-                { Setting.kAngerFactorLocaleID, "Recours aux expropriations" },
+                { Setting.kAngerFactorLocaleID, "Manque de parcs renommés ou recours aux expropriations" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ShowPriceBreakdown)), "Afficher le détail du prix" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ShowPriceBreakdown)), "**Activé** : lors d'une démolition à la valeur du marché, le curseur montre aussi comment le prix est calculé, pour voir ce qui rend un bâtiment cher.\n\n**Désactivé** : seul le prix est affiché." },

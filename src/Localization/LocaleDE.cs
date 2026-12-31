@@ -46,14 +46,24 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "Wie viel Zufriedenheit die ganze Stadt durch Enteignung höchstens auf einmal verlieren kann." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Preisfaktor" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Skaliert, was du den Eigentümern zahlst, um ihre Gebäude zu übernehmen, ohne die Stadt zu verärgern.\n\nBei 100 % zahlst du eine Jahresmiete." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Skaliert, was du den Eigentümern zahlst, um ihre Gebäude zu übernehmen, ohne die Stadt zu verärgern.\n\nBei 100 % zahlst du eine Jahresmiete. Über 100 % gewinnt die ganze Stadt außerdem für jedes Gebäude, das du kaufst, an Zufriedenheit." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonus)), "Zufriedenheitsbonus der Bürger" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonus)), "Wie viel Zufriedenheit die ganze Stadt für jedes Gebäude gewinnt, das du mit einem Preisfaktor über 100 % kaufst. Der Gewinn halbiert sich mit jedem Monat im Spiel." },
+                { Setting.kGoodwillFactorLocaleID, "Berühmte Parks oder großzügige Kaufangebote" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapGenerousOfferBonus)), "Bonus begrenzen" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapGenerousOfferBonus)), "**Aktiviert**: Die Stadt gewinnt durch großzügige Angebote nie mehr Zufriedenheit als der maximale Bonus erlaubt.\n\n**Deaktiviert**: Der Zufriedenheitsgewinn hat keine Grenze." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonusCap)), "Maximaler Bonus" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonusCap)), "Wie viel Zufriedenheit die ganze Stadt durch großzügige Angebote höchstens auf einmal gewinnen kann." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Pauschale" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Was du für jedes Gebäude zahlst, das du enteignest." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Zufriedenheitsverlust der Bürger" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Wie viel Zufriedenheit die ganze Stadt für jedes enteignete Gebäude verliert. Der Verlust halbiert sich mit jedem Monat im Spiel." },
-                { Setting.kAngerFactorLocaleID, "Einsatz von Enteignungen" },
+                { Setting.kAngerFactorLocaleID, "Mangel an berühmten Parks oder Einsatz von Enteignungen" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ShowPriceBreakdown)), "Preisaufschlüsselung anzeigen" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ShowPriceBreakdown)), "**Aktiviert**: Beim Planieren zum Marktwert zeigt der Cursor zusätzlich, wie sich der Preis ergibt, damit du siehst, was ein Gebäude teuer macht.\n\n**Deaktiviert**: Nur der Preis wird angezeigt." },

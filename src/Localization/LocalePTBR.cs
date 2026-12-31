@@ -46,14 +46,24 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "O máximo de felicidade que a cidade inteira pode perder de uma vez com desapropriações." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "Escala de preço" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Ajusta quanto você paga aos proprietários para ficar com os edifícios sem desagradar a cidade.\n\nEm 100%, você paga um ano de aluguel." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "Ajusta quanto você paga aos proprietários para ficar com os edifícios sem desagradar a cidade.\n\nEm 100%, você paga um ano de aluguel. Acima de 100%, a cidade inteira também ganha felicidade a cada edifício que você compra." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonus)), "Bônus de felicidade dos cidadãos" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonus)), "Quanta felicidade a cidade inteira ganha por edifício que você compra com uma escala de preço acima de 100%. O ganho cai pela metade a cada mês do jogo." },
+                { Setting.kGoodwillFactorLocaleID, "Parques renomados ou ofertas generosas por terrenos" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapGenerousOfferBonus)), "Limitar bônus" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapGenerousOfferBonus)), "**Habilitado**: a cidade nunca ganha com ofertas generosas mais felicidade do que o bônus máximo.\n\n**Desabilitado**: o ganho de felicidade não tem limite." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonusCap)), "Bônus máximo" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonusCap)), "O máximo de felicidade que a cidade inteira pode ganhar de uma vez com ofertas generosas." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Custo fixo" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Quanto você paga por cada edifício que desapropria." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Penalidade de felicidade dos cidadãos" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Quanta felicidade a cidade inteira perde por edifício que você desapropria. A perda cai pela metade a cada mês do jogo." },
-                { Setting.kAngerFactorLocaleID, "Uso de desapropriações" },
+                { Setting.kAngerFactorLocaleID, "Falta de parques renomados ou uso de desapropriações" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ShowPriceBreakdown)), "Mostrar detalhamento do preço" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ShowPriceBreakdown)), "**Habilitado**: ao demolir pelo valor de mercado, o cursor também mostra como o preço é calculado, para você ver o que deixa um edifício caro.\n\n**Desabilitado**: só o preço é mostrado." },

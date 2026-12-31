@@ -46,14 +46,24 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenaltyCap)), "강제 수용으로 도시 전체가 한 번에 잃을 수 있는 최대 행복입니다." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairMarketPricePercent)), "가격 배율" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "도시의 불만을 사지 않고 건물을 취득하기 위해 소유주에게 지불하는 금액을 조정합니다.\n\n100%일 때 1년 치 임대료를 지불합니다." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairMarketPricePercent)), "도시의 불만을 사지 않고 건물을 취득하기 위해 소유주에게 지불하는 금액을 조정합니다.\n\n100%일 때 1년 치 임대료를 지불합니다. 100%를 넘으면 건물을 매입할 때마다 도시 전체의 행복도 올라갑니다." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonus)), "시민 행복 보너스" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonus)), "가격 배율이 100%를 넘을 때 건물을 매입할 때마다 도시 전체가 얻는 행복입니다. 증가량은 게임 내 한 달이 지날 때마다 절반으로 줄어듭니다." },
+                { Setting.kGoodwillFactorLocaleID, "유명 공원 또는 후한 토지 매입 제안" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapGenerousOfferBonus)), "보너스 제한" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.CapGenerousOfferBonus)), "**활성화**: 후한 매입 제안으로 도시가 얻는 행복이 최대 보너스를 넘지 않습니다.\n\n**비활성화**: 행복 증가에 제한이 없습니다." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonusCap)), "최대 보너스" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonusCap)), "후한 매입 제안으로 도시 전체가 한 번에 얻을 수 있는 최대 행복입니다." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "고정 비용" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "강제 수용하는 건물마다 지불하는 금액입니다." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "시민 행복 페널티" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "강제 수용하는 건물마다 도시 전체가 잃는 행복입니다. 감소량은 게임 내 한 달이 지날 때마다 절반으로 줄어듭니다." },
-                { Setting.kAngerFactorLocaleID, "강제 수용 시행" },
+                { Setting.kAngerFactorLocaleID, "유명 공원 부족 또는 강제 수용 시행" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ShowPriceBreakdown)), "가격 내역 표시" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ShowPriceBreakdown)), "**활성화**: 시장 가격으로 철거할 때 가격이 어떻게 계산되는지도 커서에 표시되어, 건물이 비싼 이유를 확인할 수 있습니다.\n\n**비활성화**: 가격만 표시됩니다." },
