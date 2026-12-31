@@ -8,7 +8,7 @@ using Unity.Mathematics;
 
 namespace ImminentDomain
 {
-    // Lowers happiness across the city after imminent domain is used, until people get over it.
+    // Lowers happiness across the city after Imminent Domain is used, until people get over it.
     public partial class PublicAngerSystem : GameSystemBase, IDefaultSerializable, ISerializable
     {
         // How many in-game days it takes for the anger to halve.

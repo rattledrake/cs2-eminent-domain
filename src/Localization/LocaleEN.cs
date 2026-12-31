@@ -53,7 +53,7 @@ namespace ImminentDomain
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Citizen Happiness Penalty" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "How much happiness the whole city loses for each building you take with Imminent Domain. The loss halves with each in-game month." },
-                { Setting.kAngerFactorLocaleID, "Use of imminent domain" },
+                { Setting.kAngerFactorLocaleID, "Use of Imminent Domain" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ModVersion)), "Version" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ModVersion)), "The installed version of the mod.\n\nInclude it when you report a bug." },

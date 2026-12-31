@@ -7,7 +7,7 @@ using Unity.Entities;
 
 namespace ImminentDomain
 {
-    // Angers the city when a demolition under imminent domain goes through.
+    // Angers the city when a demolition under Imminent Domain goes through.
     public partial class TakenBuildingSystem : GameSystemBase
     {
         private BulldozeModeSystem m_BulldozeModeSystem;
@@ -43,7 +43,7 @@ namespace ImminentDomain
             if (takenCount > 0)
             {
                 m_PublicAngerSystem.AddTakenBuildings(takenCount);
-                Mod.log.Info($"Imminent domain used; buildings:{takenCount} anger:{m_PublicAngerSystem.Anger:0.0}");
+                Mod.log.Info($"Imminent Domain used; buildings:{takenCount} anger:{m_PublicAngerSystem.Anger:0.0}");
             }
         }
     }
