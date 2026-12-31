@@ -37,6 +37,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "강제 수용 비용" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "건물의 가치와 관계없이 강제 수용하는 건물마다 지불하는 고정 비용입니다." },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "강제 수용 행복 감소" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "강제 수용하는 건물마다 도시 전체가 잃는 행복입니다. 합계는 20을 넘지 않으며, 게임 내 한 달이 지날 때마다 절반으로 줄어듭니다." },
+                { Setting.kAngerFactorLocaleID, "강제 수용 시행" },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "시장 가격" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "강제 수용" },
             };

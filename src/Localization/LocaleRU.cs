@@ -37,6 +37,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Плата за принудительное изъятие" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Фиксированная плата за каждое изъятое здание независимо от его стоимости." },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Потеря довольства при изъятии" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Сколько довольства теряет весь город за каждое изъятое здание. Общая потеря не превышает 20 и уменьшается вдвое с каждым игровым месяцем." },
+                { Setting.kAngerFactorLocaleID, "Применение принудительного изъятия" },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "Рыночная цена" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "Принудительное изъятие" },
             };

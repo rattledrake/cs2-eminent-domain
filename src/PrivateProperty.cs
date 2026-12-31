@@ -2,6 +2,7 @@ using Game.Buildings;
 using Game.Common;
 using Game.Prefabs;
 using Game.Tools;
+using Unity.Collections;
 using Unity.Entities;
 
 namespace ImminentDomain
@@ -36,6 +37,23 @@ namespace ImminentDomain
                 && (preview.m_Flags & TempFlags.Cancel) == 0;
 
             return isDemolition && IsPrivate(entityManager, preview.m_Original);
+        }
+
+        // How many of the tool previews in a query are private buildings about to be demolished.
+        public static int CountBeingBulldozed(EntityManager entityManager, EntityQuery previewQuery)
+        {
+            int count = 0;
+
+            using NativeArray<Temp> previews = previewQuery.ToComponentDataArray<Temp>(Allocator.Temp);
+            foreach (Temp preview in previews)
+            {
+                if (IsBeingBulldozed(entityManager, preview))
+                {
+                    count++;
+                }
+            }
+
+            return count;
         }
     }
 }

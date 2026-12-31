@@ -21,6 +21,9 @@ namespace ImminentDomain
         private EntityQuery m_EconomyQuery;
         private EntityQuery m_TimeSettingsQuery;
 
+        // The mode the current prices are for, which is the one a click pays for.
+        public BulldozeMode PricedMode { get; private set; }
+
         protected override void OnCreate()
         {
             base.OnCreate();
@@ -56,6 +59,8 @@ namespace ImminentDomain
             {
                 return;
             }
+
+            PricedMode = m_BulldozeModeSystem.ActiveMode;
 
             bool costChanged = UpdateCosts();
             if (costChanged)
@@ -114,7 +119,7 @@ namespace ImminentDomain
 
         private int GetCost(Entity building)
         {
-            if (m_BulldozeModeSystem.ActiveMode == BulldozeMode.ImminentDomain)
+            if (PricedMode == BulldozeMode.ImminentDomain)
             {
                 return Mod.Settings.ImminentDomainFee;
             }

@@ -37,6 +37,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "強制収用の料金" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "強制収用する建物1棟ごとの定額料金です。建物の価値は影響しません。" },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "強制収用による幸福度の低下" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "強制収用する建物1棟ごとに都市全体で低下する幸福度です。合計が20を超えることはなく、ゲーム内で1か月経つごとに半減します。" },
+                { Setting.kAngerFactorLocaleID, "強制収用の実施" },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "市場価格" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "強制収用" },
             };

@@ -37,6 +37,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Imminent Domain fee" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "The flat fee for each building you take with Imminent Domain, whatever it is worth." },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Imminent Domain happiness penalty" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "How much happiness the whole city loses for each building you take with Imminent Domain. The total never goes above 20, and halves with each in-game month that passes." },
+                { Setting.kAngerFactorLocaleID, "Use of imminent domain" },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "Fair Market" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "Imminent Domain" },
             };

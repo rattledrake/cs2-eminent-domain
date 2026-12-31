@@ -37,6 +37,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "強制徵收費用" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "每徵收一棟建築所支付的固定費用，與其價值無關。" },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "強制徵收的幸福指數懲罰" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "每強制徵收一棟建築，整個城市損失的幸福指數。總損失不會超過20，並且每過一個遊戲月就會減半。" },
+                { Setting.kAngerFactorLocaleID, "實施強制徵收" },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "市價" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "強制徵收" },
             };

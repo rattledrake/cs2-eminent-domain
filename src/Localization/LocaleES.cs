@@ -37,6 +37,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Tarifa de expropiación" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "La tarifa fija por cada edificio que expropias, sea cual sea su valor." },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Penalización de felicidad por expropiación" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Cuánta felicidad pierde toda la ciudad por cada edificio que expropias. El total nunca supera 20 y se reduce a la mitad con cada mes del juego." },
+                { Setting.kAngerFactorLocaleID, "Uso de expropiaciones" },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "Valor de mercado" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "Expropiación" },
             };

@@ -37,6 +37,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Opłata za wywłaszczenie" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Stała opłata za każdy wywłaszczony budynek, niezależnie od jego wartości." },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Spadek zadowolenia za wywłaszczenie" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Ile zadowolenia traci całe miasto za każdy wywłaszczony budynek. Łączny spadek nigdy nie przekracza 20 i zmniejsza się o połowę z każdym miesiącem w grze." },
+                { Setting.kAngerFactorLocaleID, "Stosowanie wywłaszczeń" },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "Wartość rynkowa" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "Wywłaszczenie" },
             };

@@ -37,6 +37,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "强制征收费用" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "每征收一栋建筑所支付的固定费用，与其价值无关。" },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "强制征收的幸福感惩罚" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "每强制征收一栋建筑，整个城市损失的幸福感。总损失不会超过20，并且每过一个游戏月就会减半。" },
+                { Setting.kAngerFactorLocaleID, "实施强制征收" },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "市场价" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "强制征收" },
             };

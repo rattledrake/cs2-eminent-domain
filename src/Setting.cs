@@ -20,6 +20,9 @@ namespace ImminentDomain
         // Names the input action that is held to use the other mode.
         public const string kSwapModeAction = "SwapMode";
 
+        // The game's own text for low park pride, which only happens because of this mod.
+        public const string kAngerFactorLocaleID = "Common.HAPPINESS_FACTOR_NEGATIVE[ParkPride]";
+
         // Fair Market has no lasting effect on the city, so it is the safer mode to start with.
         public const BulldozeMode kDefaultMode = BulldozeMode.FairMarket;
 
@@ -28,6 +31,9 @@ namespace ImminentDomain
 
         // Cheap next to the fair market price of most buildings.
         public const int kDefaultImminentDomainFee = 10000;
+
+        // Noticeable for one building, and a crisis after about five in quick succession.
+        public const int kDefaultImminentDomainPenalty = 4;
 
         // Creates the settings with their shipped defaults.
         public Setting(IMod mod) : base(mod)
@@ -41,6 +47,7 @@ namespace ImminentDomain
             DefaultMode = kDefaultMode;
             FairMarketPricePercent = kDefaultFairMarketPricePercent;
             ImminentDomainFee = kDefaultImminentDomainFee;
+            ImminentDomainPenalty = kDefaultImminentDomainPenalty;
         }
 
         // The mode the bulldozer uses while the swap key is not held.
@@ -61,5 +68,10 @@ namespace ImminentDomain
         [SettingsUISlider(min = 0, max = 100000, step = 1000, unit = Unit.kMoney)]
         [SettingsUISection(kTabGeneral, kSectionBulldozing)]
         public int ImminentDomainFee { get; set; }
+
+        // Happiness points the whole city loses for each building taken with Imminent Domain.
+        [SettingsUISlider(min = 0, max = 10, step = 1, unit = Unit.kInteger)]
+        [SettingsUISection(kTabGeneral, kSectionBulldozing)]
+        public int ImminentDomainPenalty { get; set; }
     }
 }

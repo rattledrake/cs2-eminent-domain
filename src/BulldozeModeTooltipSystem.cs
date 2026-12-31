@@ -3,7 +3,6 @@ using Game.Common;
 using Game.Tools;
 using Game.UI.Localization;
 using Game.UI.Tooltip;
-using Unity.Collections;
 using Unity.Entities;
 
 namespace ImminentDomain
@@ -37,26 +36,24 @@ namespace ImminentDomain
 
         protected override void OnUpdate()
         {
-            bool isTargetingPrivateProperty = m_BulldozeModeSystem.IsBulldozing && HasPrivateTarget();
-            if (isTargetingPrivateProperty)
+            if (!m_BulldozeModeSystem.IsBulldozing)
             {
-                bool isFairMarket = m_BulldozeModeSystem.ActiveMode == BulldozeMode.FairMarket;
-                AddMouseTooltip(isFairMarket ? m_FairMarketTooltip : m_ImminentDomainTooltip);
+                return;
+            }
+
+            int targetCount = PrivateProperty.CountBeingBulldozed(EntityManager, m_PreviewQuery);
+            if (targetCount > 0)
+            {
+                ShowMode();
             }
         }
 
-        private bool HasPrivateTarget()
+        private void ShowMode()
         {
-            using NativeArray<Temp> previews = m_PreviewQuery.ToComponentDataArray<Temp>(Allocator.Temp);
-            foreach (Temp preview in previews)
-            {
-                if (PrivateProperty.IsBeingBulldozed(EntityManager, preview))
-                {
-                    return true;
-                }
-            }
-
-            return false;
+            StringTooltip tooltip = m_BulldozeModeSystem.ActiveMode == BulldozeMode.FairMarket
+                ? m_FairMarketTooltip
+                : m_ImminentDomainTooltip;
+            AddMouseTooltip(tooltip);
         }
 
         private static StringTooltip CreateTooltip(BulldozeMode mode, string icon, TooltipColor color)

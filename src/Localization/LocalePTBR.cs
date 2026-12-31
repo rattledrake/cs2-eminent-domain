@@ -37,6 +37,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Taxa de desapropriação" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "A taxa fixa por edifício desapropriado, seja qual for o seu valor." },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Penalidade de felicidade por desapropriação" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Quanta felicidade a cidade inteira perde por edifício desapropriado. O total nunca passa de 20 e cai pela metade a cada mês do jogo." },
+                { Setting.kAngerFactorLocaleID, "Uso de desapropriações" },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "Valor de mercado" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "Desapropriação" },
             };

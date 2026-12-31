@@ -37,6 +37,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Gebühr bei Enteignung" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Die Pauschale für jedes Gebäude, das du enteignest, unabhängig von seinem Wert." },
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Zufriedenheitsverlust bei Enteignung" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Wie viel Zufriedenheit die ganze Stadt für jedes enteignete Gebäude verliert. Der Gesamtverlust steigt nie über 20 und halbiert sich mit jedem Monat im Spiel." },
+                { Setting.kAngerFactorLocaleID, "Einsatz von Enteignungen" },
+
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.FairMarket), "Marktwert" },
                 { m_Setting.GetEnumValueLocaleID(BulldozeMode.ImminentDomain), "Enteignung" },
             };
