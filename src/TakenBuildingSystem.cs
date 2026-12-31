@@ -14,7 +14,7 @@ namespace ImminentDomain
         private BulldozeModeSystem m_BulldozeModeSystem;
         private BulldozeCostSystem m_BulldozeCostSystem;
         private PublicAngerSystem m_PublicAngerSystem;
-        private GenerousOfferFeedbackSystem m_GenerousOfferFeedbackSystem;
+        private FairMarketFeedbackSystem m_FairMarketFeedbackSystem;
         private EntityQuery m_BuildingPreviewQuery;
 
         protected override void OnCreate()
@@ -24,7 +24,7 @@ namespace ImminentDomain
             m_BulldozeModeSystem = World.GetOrCreateSystemManaged<BulldozeModeSystem>();
             m_BulldozeCostSystem = World.GetOrCreateSystemManaged<BulldozeCostSystem>();
             m_PublicAngerSystem = World.GetOrCreateSystemManaged<PublicAngerSystem>();
-            m_GenerousOfferFeedbackSystem = World.GetOrCreateSystemManaged<GenerousOfferFeedbackSystem>();
+            m_FairMarketFeedbackSystem = World.GetOrCreateSystemManaged<FairMarketFeedbackSystem>();
             m_BuildingPreviewQuery = GetEntityQuery(
                 ComponentType.ReadOnly<Temp>(),
                 ComponentType.ReadOnly<Building>(),
@@ -44,9 +44,9 @@ namespace ImminentDomain
             {
                 RecordTakenBuildings();
             }
-            else if (Mod.Settings.FairMarketPricePercent > 100)
+            else
             {
-                RecordGenerousPurchases();
+                RecordPurchases();
             }
         }
 
@@ -60,7 +60,7 @@ namespace ImminentDomain
             }
         }
 
-        private void RecordGenerousPurchases()
+        private void RecordPurchases()
         {
             List<Entity> bought = new List<Entity>();
 
@@ -73,10 +73,16 @@ namespace ImminentDomain
                 }
             }
 
-            if (bought.Count > 0)
+            if (bought.Count == 0)
+            {
+                return;
+            }
+
+            m_FairMarketFeedbackSystem.AddPurchases(bought);
+
+            if (Mod.Settings.FairMarketPricePercent > 100)
             {
                 m_PublicAngerSystem.AddGenerousPurchases(bought.Count);
-                m_GenerousOfferFeedbackSystem.AddGenerousPurchases(bought);
                 Mod.log.Info($"Generous offer made; buildings:{bought.Count} price_scale:{Mod.Settings.FairMarketPricePercent} goodwill:{m_PublicAngerSystem.Goodwill:0.0}");
             }
         }

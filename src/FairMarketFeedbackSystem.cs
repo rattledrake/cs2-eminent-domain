@@ -7,16 +7,16 @@ using Unity.Entities;
 
 namespace ImminentDomain
 {
-    // Leaves out the usual thumbs-down over buildings that were bought generously.
-    public partial class GenerousOfferFeedbackSystem : GameSystemBase
+    // Leaves out the usual thumbs-down over buildings that were bought at a fair market price.
+    public partial class FairMarketFeedbackSystem : GameSystemBase
     {
         private readonly List<Entity> m_Buildings = new List<Entity>();
 
         private IconCommandSystem m_IconCommandSystem;
         private EntityQuery m_FeedbackConfigurationQuery;
 
-        // Marks buildings about to be demolished after a generous offer.
-        public void AddGenerousPurchases(IEnumerable<Entity> buildings)
+        // Marks buildings about to be demolished after being bought.
+        public void AddPurchases(IEnumerable<Entity> buildings)
         {
             m_Buildings.AddRange(buildings);
         }
