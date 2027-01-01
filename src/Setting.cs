@@ -23,13 +23,13 @@ namespace ImminentDomain
         public const string kSectionDefault = "Default";
         public const string kSectionControls = "Controls";
         public const string kSectionFairMarket = "Fair Market";
-        public const string kSectionImminentDomain = "Imminent Domain";
+        public const string kSectionImminentDomain = "Eminent Domain";
         public const string kSectionDebug = "DebugSection";
 
         // Names the input action that is held to use the other mode.
         public const string kSwapModeAction = "SwapMode";
 
-        // The game's own text for low park pride, which Imminent Domain shares with any future use by the game.
+        // The game's own text for low park pride, which Eminent Domain shares with any future use by the game.
         public const string kAngerFactorLocaleID = "Common.HAPPINESS_FACTOR_NEGATIVE[ParkPride]";
 
         // The game's own text for high park pride, which generous offers now share with renowned parks.
@@ -68,10 +68,10 @@ namespace ImminentDomain
         // A tenth of what the property is worth, so taking stays far cheaper than buying.
         public const int kDefaultImminentDomainPricePercent = 10;
 
-        // The lowest Imminent Domain price scale, which takes buildings for free.
+        // The lowest Eminent Domain price scale, which takes buildings for free.
         public const int kMinImminentDomainPricePercent = 0;
 
-        // The highest Imminent Domain price scale, so taking always costs less than buying.
+        // The highest Eminent Domain price scale, so taking always costs less than buying.
         public const int kMaxImminentDomainPricePercent = 99;
 
         // Noticeable for one building, and a crisis after about five in quick succession.
@@ -173,7 +173,7 @@ namespace ImminentDomain
         [SettingsUIDisableByCondition(typeof(Setting), nameof(CapGenerousOfferBonus), true)]
         public int GenerousOfferBonusCap { get; set; }
 
-        // What Imminent Domain costs for each building, as a percentage of its unscaled Fair Market price.
+        // What Eminent Domain costs for each building, as a percentage of its unscaled Fair Market price.
         [SettingsUISlider(min = kMinImminentDomainPricePercent, max = kMaxImminentDomainPricePercent, step = 1, unit = Unit.kPercentage)]
         [SettingsUISection(kTabGameplay, kSectionImminentDomain)]
         public int ImminentDomainPricePercent
@@ -182,21 +182,21 @@ namespace ImminentDomain
             set => m_ImminentDomainPricePercent = Math.Max(kMinImminentDomainPricePercent, Math.Min(kMaxImminentDomainPricePercent, value));
         }
 
-        // Happiness points the whole city loses for each building taken with Imminent Domain.
+        // Happiness points the whole city loses for each building taken with Eminent Domain.
         [SettingsUISlider(min = 0, max = 10, step = 1, unit = Unit.kInteger)]
         [SettingsUISection(kTabGameplay, kSectionImminentDomain)]
         public int ImminentDomainPenalty { get; set; }
 
-        // How quickly the happiness lost to Imminent Domain wears off, from 4x slower to 2x faster than normal.
+        // How quickly the happiness lost to Eminent Domain wears off, from 4x slower to 2x faster than normal.
         [SettingsUISlider(min = 25, max = 200, step = 25, unit = Unit.kPercentage)]
         [SettingsUISection(kTabGameplay, kSectionImminentDomain)]
         public int ImminentDomainPenaltyDecaySpeed { get; set; }
 
-        // Whether the city's total happiness loss from Imminent Domain is held at a maximum.
+        // Whether the city's total happiness loss from Eminent Domain is held at a maximum.
         [SettingsUISection(kTabGameplay, kSectionImminentDomain)]
         public bool CapImminentDomainPenalty { get; set; }
 
-        // The most happiness the city can lose from Imminent Domain while the cap is on.
+        // The most happiness the city can lose from Eminent Domain while the cap is on.
         [SettingsUISlider(min = 0, max = 100, step = 5, unit = Unit.kInteger)]
         [SettingsUISection(kTabGameplay, kSectionImminentDomain)]
         [SettingsUIDisableByCondition(typeof(Setting), nameof(CapImminentDomainPenalty), true)]

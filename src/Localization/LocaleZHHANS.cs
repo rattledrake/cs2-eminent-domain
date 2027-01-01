@@ -19,8 +19,8 @@ namespace ImminentDomain
         {
             return new Dictionary<string, string>
             {
-                { m_Setting.GetSettingsLocaleID(), "Imminent Domain" },
-                { m_Setting.GetBindingMapLocaleID(), "Imminent Domain" },
+                { m_Setting.GetSettingsLocaleID(), "Eminent Domain" },
+                { m_Setting.GetBindingMapLocaleID(), "Eminent Domain" },
                 { m_Setting.GetOptionTabLocaleID(Setting.kTabGeneral), "综合" },
                 { m_Setting.GetOptionTabLocaleID(Setting.kTabGameplay), "游戏设置" },
                 { m_Setting.GetOptionGroupLocaleID(Setting.kSectionDefault), "默认" },

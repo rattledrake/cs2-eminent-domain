@@ -3,7 +3,7 @@
 	<ModId Value="173504" />
 
 	<!--Name of the mod to display to players-->
-	<DisplayName Value="Imminent Domain" />
+	<DisplayName Value="Eminent Domain" />
 
 	<!--Short description of the mod-->
 	<ShortDescription Value="Bulldozing private buildings has a price: pay the owners fair market value, or seize the land and anger the whole city." />
@@ -13,7 +13,7 @@
 	<LongDescription>
 In the base game you can bulldoze anyone's home or business for free, and nobody minds.
 
-Imminent Domain makes you choose how to take the land: Offer a fair price, or force a sale.
+Eminent Domain makes you choose how to take the land: Offer a fair price, or force a sale.
 
 **This mod interacts with the simulation of citizen wellbeing, and interacts will tools that demolish buildings.**
 
@@ -23,7 +23,7 @@ A year's worth of rent is what's decided as Fair Market Rate (FMR), which scales
 
 You can offer more than FMR, which will provide a temporary wellness bonus city wide.
 
-## Imminent Domain
+## Eminent Domain
 
 You force a sale, below market rate, because you have a compelling civic interest.
 
@@ -63,7 +63,7 @@ All translations are generated through the use of AI.
 	<ForumLink Value="" />
 
 	<!--Version of the mod. Keep in step with the csproj-->
-	<ModVersion Value="1.0.0" />
+	<ModVersion Value="1.0.1" />
 
 	<!--Recommended version of the base game to use the mod-->
 	<GameVersion Value="1.7.*" />
@@ -73,11 +73,13 @@ All translations are generated through the use of AI.
 
 	<!--Change log for new version-->
 	<ChangeLog>
-Initial release.
+**Fixed**
+
+Used the correct grammar for the phrase.
 	</ChangeLog>
 
 	<!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme"-->
-	<ExternalLink Type="github" Url="https://github.com/Mordil/cs2-imminent-domain" />
+	<ExternalLink Type="github" Url="https://github.com/Mordil/cs2-eminent-domain" />
 	<ExternalLink Type="discord" Url="https://discord.com/channels/1024242828114673724/1588381404020875366" />
 
 	<!--Supported values Public, Private, Unlisted-->

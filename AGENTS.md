@@ -1,4 +1,4 @@
-# Imminent Domain — Project Notes
+# Eminent Domain — Project Notes
 
 ## JavaScript and TypeScript imports
 

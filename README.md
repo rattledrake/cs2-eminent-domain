@@ -1,9 +1,9 @@
-# Imminent Domain
+# Eminent Domain
 
 A Cities: Skylines II mod that puts a price on bulldozing private buildings.
 
 - **Fair Market**: pay one year of rent. Nobody gets upset.
-- **Imminent Domain**: pay a fraction of what the property is worth, and the whole city is unhappy for a while.
+- **Eminent Domain**: pay a fraction of what the property is worth, and the whole city is unhappy for a while.
 
 The bulldozer uses your default mode; hold a key to use the other. Both are set in Options.
 

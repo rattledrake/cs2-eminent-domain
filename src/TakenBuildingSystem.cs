@@ -27,7 +27,7 @@ namespace ImminentDomain
             if (m_BulldozeTargetSystem.Mode == BulldozeMode.ImminentDomain)
             {
                 m_PublicAngerSystem.AddTakenBuildings(buildingCount);
-                Mod.log.Info($"Imminent Domain used; buildings:{buildingCount} anger:{m_PublicAngerSystem.Anger:0.0}");
+                Mod.log.Info($"Eminent Domain used; buildings:{buildingCount} anger:{m_PublicAngerSystem.Anger:0.0}");
             }
             else if (Mod.Settings.FairMarketPricePercent > 100)
             {

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# release - publish Imminent Domain to Paradox Mods, with pre-flight checks.
+# release - publish Eminent Domain to Paradox Mods, with pre-flight checks.
 #
 #   ./release new       upload a new version (builds Release, uploads content + metadata)
 #   ./release update    update the store page only (no build, no content upload)
@@ -49,7 +49,7 @@ case "$MODE" in
 esac
 
 echo "=============================================="
-echo " Imminent Domain release - mode: $MODE"
+echo " Eminent Domain release - mode: $MODE"
 echo " profile: $PROFILE"
 echo "=============================================="
 echo
