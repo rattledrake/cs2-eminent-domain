@@ -33,7 +33,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Activé** : le mod fixe le coût de démolition des bâtiments privés et la réaction de la ville.\n\n**Désactivé** : la démolition fonctionne comme dans le jeu de base." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Mode par défaut" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Comment la ville acquiert les bâtiments privés, en les démolissant ou en construisant dessus, tant que vous ne maintenez pas la touche Changer de mode.\n\n**Valeur du marché** : payez aux propriétaires ce que vaut le bien.\n\n**Expropriation** : payez un petit forfait, mais mécontentez toute la ville." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Comment la ville acquiert les bâtiments privés, en les démolissant ou en construisant dessus, tant que vous ne maintenez pas la touche Changer de mode.\n\n**Valeur du marché** : payez aux propriétaires ce que vaut le bien.\n\n**Expropriation** : payez une fraction de ce que vaut le bien, mais mécontentez toute la ville." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Changer de mode" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Maintenez cette touche pendant la démolition, ou en construisant sur des bâtiments privés, pour utiliser l'autre mode." },
@@ -61,8 +61,8 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonusCap)), "Bonus maximal" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonusCap)), "Le bonheur maximal que toute la ville peut gagner à la fois grâce aux offres généreuses." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Coût forfaitaire" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Ce que vous payez pour chaque bâtiment exproprié." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPricePercent)), "Échelle de prix" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPricePercent)), "Ce que vous payez pour chaque bâtiment exproprié, en pourcentage d'un an de loyer.\n\nL'échelle de prix de la valeur du marché n'a aucun effet dessus." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Pénalité de bonheur des citoyens" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Le bonheur que perd toute la ville pour chaque bâtiment exproprié." },

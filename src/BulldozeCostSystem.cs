@@ -173,12 +173,11 @@ namespace ImminentDomain
 
         private int GetCost(BulldozeTarget target)
         {
-            if (m_BulldozeTargetSystem.Mode == BulldozeMode.ImminentDomain)
-            {
-                return Mod.Settings.ImminentDomainFee;
-            }
+            int percent = m_BulldozeTargetSystem.Mode == BulldozeMode.ImminentDomain
+                ? Mod.Settings.ImminentDomainPricePercent
+                : Mod.Settings.FairMarketPricePercent;
 
-            return (int)Math.Round(target.m_FairMarketPrice * (Mod.Settings.FairMarketPricePercent / 100.0));
+            return (int)Math.Round(target.m_FairMarketPrice * (percent / 100.0));
         }
     }
 }

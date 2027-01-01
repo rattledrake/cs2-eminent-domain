@@ -33,7 +33,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**有効**：民間の建物を撤去する費用と都市の反応をMODが決めます。\n\n**無効**：撤去はベースゲームと同じように動作します。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "既定のモード" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "「モード切替」キーを押していないときに、撤去や上への建設で民間の建物を取得する方法です。\n\n**市場価格**：所有者に物件の価値に見合う金額を支払います。\n\n**強制収用**：少額の定額料金で済みますが、都市全体の不満を招きます。" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "「モード切替」キーを押していないときに、撤去や上への建設で民間の建物を取得する方法です。\n\n**市場価格**：所有者に物件の価値に見合う金額を支払います。\n\n**強制収用**：物件の価値の一部を支払うだけで済みますが、都市全体の不満を招きます。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "モード切替" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "撤去中、または民間の建物の上に建設するときにこのキーを押し続けると、もう一方のモードを使用します。" },
@@ -61,8 +61,8 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonusCap)), "最大ボーナス" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonusCap)), "寛大な買収によって都市全体が一度に得る幸福度の最大値です。" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "定額費用" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "強制収用する建物1棟ごとに支払う金額です。" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPricePercent)), "価格倍率" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPricePercent)), "強制収用する建物1棟ごとに支払う金額を、1年分の賃料に対する割合で指定します。\n\n市場価格の価格倍率の影響は受けません。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "市民の幸福度ペナルティ" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "強制収用する建物1棟ごとに都市全体で低下する幸福度です。" },

@@ -33,7 +33,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**启用**：由模组决定铲平私人建筑的费用以及城市的反应。\n\n**禁用**：铲平与基础游戏相同。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "默认模式" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "未按住“切换模式”键时，通过铲平或在其上建造来征收私人建筑的方式。\n\n**市场价**：按房产的价值向业主付款。\n\n**强制征收**：只需支付少量固定费用，但会引起全城不满。" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "未按住“切换模式”键时，通过铲平或在其上建造来征收私人建筑的方式。\n\n**市场价**：按房产的价值向业主付款。\n\n**强制征收**：只需支付房产价值的一部分，但会引起全城不满。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "切换模式" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "铲平建筑或在私人建筑上建造时按住此键，即可使用另一模式。" },
@@ -61,8 +61,8 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonusCap)), "最大奖励" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonusCap)), "整个城市在同一时间因慷慨收购最多获得的幸福感。" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "固定费用" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "每强制征收一栋建筑所支付的金额。" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPricePercent)), "价格比例" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPricePercent)), "每强制征收一栋建筑所支付的金额，以一年租金的百分比计算。\n\n不受市场价的价格比例影响。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "市民幸福感惩罚" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "每强制征收一栋建筑，整个城市损失的幸福感。" },

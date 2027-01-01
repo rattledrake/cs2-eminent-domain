@@ -33,7 +33,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Включено**: мод определяет, сколько стоит снос частных зданий и как на него реагирует город.\n\n**Выключено**: снос работает как в базовой игре." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Режим по умолчанию" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Как город изымает частные здания при сносе или строительстве поверх них, если не удерживать клавишу «Сменить режим».\n\n**Рыночная цена**: заплатите владельцам столько, сколько стоит недвижимость.\n\n**Принудительное изъятие**: заплатите небольшую фиксированную сумму, но вызовите недовольство всего города." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Как город изымает частные здания при сносе или строительстве поверх них, если не удерживать клавишу «Сменить режим».\n\n**Рыночная цена**: заплатите владельцам столько, сколько стоит недвижимость.\n\n**Принудительное изъятие**: заплатите лишь часть стоимости недвижимости, но вызовите недовольство всего города." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Сменить режим" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Удерживайте эту клавишу при сносе или строительстве поверх частных зданий, чтобы использовать другой режим." },
@@ -61,8 +61,8 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonusCap)), "Максимальный бонус" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonusCap)), "Наибольший рост довольства, который весь город может получить от щедрых предложений за один раз." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Фиксированная плата" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Сколько вы платите за каждое изъятое здание." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPricePercent)), "Множитель цены" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPricePercent)), "Сколько вы платите за каждое изъятое здание, в процентах от годовой арендной платы.\n\nМножитель цены для рыночной цены на это не влияет." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Потеря довольства жителей" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Сколько довольства теряет весь город за каждое изъятое здание." },

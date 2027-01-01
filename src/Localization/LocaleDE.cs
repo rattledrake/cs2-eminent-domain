@@ -33,7 +33,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Aktiviert**: Der Mod legt fest, was das Planieren privater Gebäude kostet und wie die Stadt darauf reagiert.\n\n**Deaktiviert**: Das Planieren funktioniert wie im Basisspiel." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Standardmodus" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Wie die Stadt private Gebäude durch Planieren oder Überbauen übernimmt, solange du die Taste „Modus wechseln“ nicht hältst.\n\n**Marktwert**: Du zahlst den Eigentümern, was das Grundstück wert ist.\n\n**Enteignung**: Du zahlst eine kleine Pauschale, verärgerst aber die ganze Stadt." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Wie die Stadt private Gebäude durch Planieren oder Überbauen übernimmt, solange du die Taste „Modus wechseln“ nicht hältst.\n\n**Marktwert**: Du zahlst den Eigentümern, was das Grundstück wert ist.\n\n**Enteignung**: Du zahlst nur einen Bruchteil dessen, was das Grundstück wert ist, verärgerst aber die ganze Stadt." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Modus wechseln" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Halte diese Taste beim Planieren oder beim Überbauen privater Gebäude, um den anderen Modus zu verwenden." },
@@ -61,8 +61,8 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonusCap)), "Maximaler Bonus" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonusCap)), "Wie viel Zufriedenheit die ganze Stadt durch großzügige Angebote höchstens auf einmal gewinnen kann." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Pauschale" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Was du für jedes Gebäude zahlst, das du enteignest." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPricePercent)), "Preisfaktor" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPricePercent)), "Was du für jedes Gebäude zahlst, das du enteignest, als Prozentsatz einer Jahresmiete.\n\nDer Preisfaktor für den Marktwert wirkt sich nicht darauf aus." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Zufriedenheitsverlust der Bürger" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Wie viel Zufriedenheit die ganze Stadt für jedes enteignete Gebäude verliert." },

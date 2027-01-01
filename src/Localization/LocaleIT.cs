@@ -33,7 +33,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Attivata**: la mod decide quanto costa demolire gli edifici privati e come reagisce la città.\n\n**Disattivata**: la demolizione funziona come nel gioco base." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Modalità predefinita" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Come acquisisci gli edifici privati, demolendoli o costruendoci sopra, quando non tieni premuto il tasto Cambia modalità.\n\n**Valore di mercato**: paga ai proprietari quanto vale l'immobile.\n\n**Esproprio**: paga una piccola tariffa fissa, ma scontenta l'intera città." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Come acquisisci gli edifici privati, demolendoli o costruendoci sopra, quando non tieni premuto il tasto Cambia modalità.\n\n**Valore di mercato**: paga ai proprietari quanto vale l'immobile.\n\n**Esproprio**: paga una frazione di quanto vale l'immobile, ma scontenta l'intera città." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Cambia modalità" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Tieni premuto questo tasto durante la demolizione, o mentre costruisci sopra edifici privati, per usare l'altra modalità." },
@@ -61,8 +61,8 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonusCap)), "Bonus massimo" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonusCap)), "La felicità massima che tutta la città può guadagnare con le offerte generose in un dato momento." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Costo fisso" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "Quanto paghi per ogni edificio che espropri." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPricePercent)), "Scala del prezzo" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPricePercent)), "Quanto paghi per ogni edificio che espropri, come percentuale di un anno di affitto.\n\nLa scala del prezzo del valore di mercato non ha effetto su di esso." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Penalità di felicità dei cittadini" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "Quanta felicità perde tutta la città per ogni edificio che espropri." },

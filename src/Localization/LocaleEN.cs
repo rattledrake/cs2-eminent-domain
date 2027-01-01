@@ -33,7 +33,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Enabled**: the mod sets what bulldozing private buildings costs, and how the city reacts.\n\n**Disabled**: bulldozing works the same as in the base game." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Default Mode" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "How the city takes private buildings, by bulldozing them or building over them, when you are not holding the Swap Mode key.\n\n**Fair Market**: pay the owners what the property is worth.\n\n**Imminent Domain**: pay a small flat fee, but upset the whole city." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "How the city takes private buildings, by bulldozing them or building over them, when you are not holding the Swap Mode key.\n\n**Fair Market**: pay the owners what the property is worth.\n\n**Imminent Domain**: pay a fraction of what the property is worth, but upset the whole city." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Swap Mode" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Hold this key while bulldozing, or while building over private buildings, to use the other mode." },
@@ -61,8 +61,8 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonusCap)), "Max Bonus" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonusCap)), "The most happiness the whole city can gain from generous offers at once." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "Flat Cost" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "What you pay for each building you take with Imminent Domain." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPricePercent)), "Price Scale" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPricePercent)), "What you pay for each building you take with Imminent Domain, as a percentage of one year of rent.\n\nThe Fair Market Price Scale does not affect it." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "Citizen Happiness Penalty" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "How much happiness the whole city loses for each building you take with Imminent Domain." },

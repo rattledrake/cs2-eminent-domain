@@ -33,7 +33,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**啟用**：由模組決定剷平私人建築的費用以及城市的反應。\n\n**停用**：剷平與基礎遊戲相同。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "預設模式" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "未按住「切換模式」鍵時，透過剷平或在其上建造來徵收私人建築的方式。\n\n**市價**：按房產的價值向業主付款。\n\n**強制徵收**：只需支付少量固定費用，但會引起全城不滿。" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "未按住「切換模式」鍵時，透過剷平或在其上建造來徵收私人建築的方式。\n\n**市價**：按房產的價值向業主付款。\n\n**強制徵收**：只需支付房產價值的一部分，但會引起全城不滿。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "切換模式" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "剷平建築或在私人建築上建造時按住此鍵，即可使用另一模式。" },
@@ -61,8 +61,8 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonusCap)), "最大獎勵" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonusCap)), "整個城市在同一時間因慷慨收購最多獲得的幸福指數。" },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "固定費用" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "每強制徵收一棟建築所支付的金額。" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPricePercent)), "價格比例" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPricePercent)), "每強制徵收一棟建築所支付的金額，以一年租金的百分比計算。\n\n不受市價的價格比例影響。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "市民幸福指數懲罰" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "每強制徵收一棟建築，整個城市損失的幸福指數。" },

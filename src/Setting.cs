@@ -1,3 +1,4 @@
+using System;
 using Colossal.IO.AssetDatabase;
 using Game.Input;
 using Game.Modding;
@@ -13,6 +14,9 @@ namespace ImminentDomain
     [SettingsUIShowGroupName(kSectionControls, kSectionFairMarket, kSectionImminentDomain, kSectionDebug)]
     public class Setting : ModSetting
     {
+        private int m_FairMarketPricePercent;
+        private int m_ImminentDomainPricePercent;
+
         public const string kTabGeneral = "General";
         public const string kTabGameplay = "Gameplay";
 
@@ -43,6 +47,12 @@ namespace ImminentDomain
         // Charges exactly what the property is valued at.
         public const int kDefaultFairMarketPricePercent = 100;
 
+        // The lowest Price Scale, so a fair offer never pays owners less than the property is worth.
+        public const int kMinFairMarketPricePercent = 100;
+
+        // The highest Price Scale.
+        public const int kMaxFairMarketPricePercent = 300;
+
         // Half the default penalty, so paying extra is a gentler lever than taking.
         public const int kDefaultGenerousOfferBonus = 2;
 
@@ -55,8 +65,14 @@ namespace ImminentDomain
         // Halves each in-game month, so the city soon forgets.
         public const int kDefaultGenerousOfferBonusDecaySpeed = 100;
 
-        // Cheap next to the fair market price of most buildings.
-        public const int kDefaultImminentDomainFee = 10000;
+        // A tenth of what the property is worth, so taking stays far cheaper than buying.
+        public const int kDefaultImminentDomainPricePercent = 10;
+
+        // The lowest Imminent Domain price scale, which takes buildings for free.
+        public const int kMinImminentDomainPricePercent = 0;
+
+        // The highest Imminent Domain price scale, so taking always costs less than buying.
+        public const int kMaxImminentDomainPricePercent = 99;
 
         // Noticeable for one building, and a crisis after about five in quick succession.
         public const int kDefaultImminentDomainPenalty = 4;
@@ -87,7 +103,7 @@ namespace ImminentDomain
             GenerousOfferBonusDecaySpeed = kDefaultGenerousOfferBonusDecaySpeed;
             CapGenerousOfferBonus = kDefaultCapGenerousOfferBonus;
             GenerousOfferBonusCap = kDefaultGenerousOfferBonusCap;
-            ImminentDomainFee = kDefaultImminentDomainFee;
+            ImminentDomainPricePercent = kDefaultImminentDomainPricePercent;
             ImminentDomainPenalty = kDefaultImminentDomainPenalty;
             ImminentDomainPenaltyDecaySpeed = kDefaultImminentDomainPenaltyDecaySpeed;
             CapImminentDomainPenalty = kDefaultCapImminentDomainPenalty;
@@ -124,9 +140,18 @@ namespace ImminentDomain
 #endif
 
         // Scales the Fair Market price of every building.
-        [SettingsUISlider(min = 0, max = 300, step = 5, unit = Unit.kPercentage)]
+        [SettingsUISlider(min = kMinFairMarketPricePercent, max = kMaxFairMarketPricePercent, step = 5, unit = Unit.kPercentage)]
         [SettingsUISection(kTabGameplay, kSectionFairMarket)]
-        public int FairMarketPricePercent { get; set; }
+        public int FairMarketPricePercent
+        {
+            get => m_FairMarketPricePercent;
+
+            /*
+                Settings saved by older versions can hold values outside the slider's range,
+                and the game loads them as they are.
+            */
+            set => m_FairMarketPricePercent = Math.Max(kMinFairMarketPricePercent, Math.Min(kMaxFairMarketPricePercent, value));
+        }
 
         // Happiness points the whole city gains for each building bought with a Price Scale above 100%.
         [SettingsUISlider(min = 0, max = 10, step = 1, unit = Unit.kInteger)]
@@ -148,10 +173,14 @@ namespace ImminentDomain
         [SettingsUIDisableByCondition(typeof(Setting), nameof(CapGenerousOfferBonus), true)]
         public int GenerousOfferBonusCap { get; set; }
 
-        // What Imminent Domain costs for each building, whatever it is worth.
-        [SettingsUISlider(min = 0, max = 250000, step = 2500, unit = Unit.kMoney)]
+        // What Imminent Domain costs for each building, as a percentage of its unscaled Fair Market price.
+        [SettingsUISlider(min = kMinImminentDomainPricePercent, max = kMaxImminentDomainPricePercent, step = 1, unit = Unit.kPercentage)]
         [SettingsUISection(kTabGameplay, kSectionImminentDomain)]
-        public int ImminentDomainFee { get; set; }
+        public int ImminentDomainPricePercent
+        {
+            get => m_ImminentDomainPricePercent;
+            set => m_ImminentDomainPricePercent = Math.Max(kMinImminentDomainPricePercent, Math.Min(kMaxImminentDomainPricePercent, value));
+        }
 
         // Happiness points the whole city loses for each building taken with Imminent Domain.
         [SettingsUISlider(min = 0, max = 10, step = 1, unit = Unit.kInteger)]

@@ -6,7 +6,7 @@ namespace ImminentDomain
         // Pay the owners what the property is worth.
         FairMarket = 0,
 
-        // Pay a flat fee and upset the whole city.
+        // Pay a fraction of what the property is worth and upset the whole city.
         ImminentDomain = 1,
     }
 }

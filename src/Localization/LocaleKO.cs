@@ -33,7 +33,7 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**활성화**: 민간 건물 철거 비용과 도시의 반응을 모드가 정합니다.\n\n**비활성화**: 철거가 기본 게임과 같이 작동합니다." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "기본 모드" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "모드 전환 키를 누르고 있지 않을 때 철거하거나 그 위에 건설하여 민간 건물을 취득하는 방식입니다.\n\n**시장 가격**: 소유주에게 부동산의 가치만큼 지불합니다.\n\n**강제 수용**: 적은 고정 비용만 지불하지만 도시 전체의 불만을 삽니다." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "모드 전환 키를 누르고 있지 않을 때 철거하거나 그 위에 건설하여 민간 건물을 취득하는 방식입니다.\n\n**시장 가격**: 소유주에게 부동산의 가치만큼 지불합니다.\n\n**강제 수용**: 부동산 가치의 일부만 지불하지만 도시 전체의 불만을 삽니다." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "모드 전환" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "철거하거나 민간 건물 위에 건설할 때 이 키를 누르고 있으면 다른 모드를 사용합니다." },
@@ -61,8 +61,8 @@ namespace ImminentDomain
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.GenerousOfferBonusCap)), "최대 보너스" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.GenerousOfferBonusCap)), "후한 매입 제안으로 도시 전체가 한 번에 얻을 수 있는 최대 행복입니다." },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainFee)), "고정 비용" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainFee)), "강제 수용하는 건물마다 지불하는 금액입니다." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPricePercent)), "가격 배율" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPricePercent)), "강제 수용하는 건물마다 지불하는 금액으로, 1년 치 임대료에 대한 비율입니다.\n\n시장 가격의 가격 배율은 영향을 주지 않습니다." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ImminentDomainPenalty)), "시민 행복 페널티" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.ImminentDomainPenalty)), "강제 수용하는 건물마다 도시 전체가 잃는 행복입니다." },
