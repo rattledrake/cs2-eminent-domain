@@ -21,10 +21,9 @@ namespace ImminentDomain
         private const float kMinMood = 0.05f;
 
         private const int kUpdateInterval = 256;
-        private const int kSaveVersion = 2;
 
-        // The first save version that includes goodwill.
-        private const int kGoodwillSaveVersion = 2;
+        // Written first, so a later change to what is saved can tell older saves apart.
+        private const int kSaveVersion = 1;
 
         private CitySystem m_CitySystem;
 
@@ -63,16 +62,11 @@ namespace ImminentDomain
         // Restores the city's mood saved with the city.
         public void Deserialize<TReader>(TReader reader) where TReader : IReader
         {
-            reader.Read(out int version);
+            reader.Read(out int _);
             reader.Read(out float anger);
+            reader.Read(out float goodwill);
+
             Anger = CapAnger(math.max(anger, 0f));
-
-            float goodwill = 0f;
-            if (version >= kGoodwillSaveVersion)
-            {
-                reader.Read(out goodwill);
-            }
-
             Goodwill = CapGoodwill(math.max(goodwill, 0f));
         }
 
