@@ -13,25 +13,49 @@
 	<LongDescription>
 In the base game you can bulldoze anyone's home or business for free, and nobody minds.
 
-Imminent Domain makes you choose how to take the land. The bulldozer uses your default way, and holding a key switches to the other one. Pick both in Settings.
+Imminent Domain makes you choose how to take the land: Offer a fair price, or force a sale.
+
+**This mod interacts with the simulation of citizen wellbeing, and interacts will tools that demolish buildings.**
 
 ## Fair Market
 
-Pay the owners what the property is worth: one year of rent.
+A year's worth of rent is what's decided as Fair Market Rate (FMR), which scales based on land value, building level, etc.
 
-Nobody gets upset.
+You can offer more than FMR, which will provide a temporary wellness bonus city wide.
 
 ## Imminent Domain
 
-Pay a small flat fee and take it.
+You force a sale, below market rate, because you have a compelling civic interest.
 
-The whole city is unhappy about it for a while. Do it too often and people will start to leave.
+Going this route will cause the whole city to be upset for a little while.
+
+## Gameplay Settings
+
+You have full control over all rates of simulation from within the "Gameplay" portion of Settings. Rates, effects, caps, etc.
+
+## Mod Compatibility
+
+This mod interacts with any tool that demolishes buildings, such as building placement, road placement, and the bulldozer. Be wary of similar mods.
+
+This mod ALSO repurposes the "Park Pride" city modifier, so be on the look-out for other mods interacting with that data.
+
+## Localization Support
+
+Translations are offered for the same languages as the base game officially supports.
+
+All translations are generated through the use of AI.
 	</LongDescription>
 
 	<!--Thumbnail-->
 	<Thumbnail Value="Properties/Thumbnail.png" />
 
 	<!--Screenshots go here as <Screenshot Value="Properties/Screenshots/..." />, at most 10-->
+	<Screenshot Value="Properties/Screenshots/Preview-1-1.0.png" />
+	<Screenshot Value="Properties/Screenshots/Preview-2-1.0.png" />
+	<Screenshot Value="Properties/Screenshots/Preview-3-1.0.png" />
+	<Screenshot Value="Properties/Screenshots/Preview-4-1.0.png" />
+	<Screenshot Value="Properties/Screenshots/Preview-5-1.0.png" />
+	<Screenshot Value="Properties/Screenshots/Preview-6-1.0.png" />
 
 	<!--Tags go here as <Tag Value="..." />. The publisher adds "Code Mod" itself-->
 
@@ -39,7 +63,7 @@ The whole city is unhappy about it for a while. Do it too often and people will 
 	<ForumLink Value="" />
 
 	<!--Version of the mod. Keep in step with the csproj-->
-	<ModVersion Value="0.1.0" />
+	<ModVersion Value="1.0.0" />
 
 	<!--Recommended version of the base game to use the mod-->
 	<GameVersion Value="1.7.*" />
@@ -49,9 +73,13 @@ The whole city is unhappy about it for a while. Do it too often and people will 
 
 	<!--Change log for new version-->
 	<ChangeLog>
-- Initial project setup. No gameplay changes yet
+Initial release.
 	</ChangeLog>
 
+	<!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme"-->
+	<ExternalLink Type="github" Url="https://github.com/Mordil/cs2-imminent-domain" />
+	<ExternalLink Type="discord" Url="https://discord.com/channels/1024242828114673724/1588381404020875366" />
+
 	<!--Supported values Public, Private, Unlisted-->
-	<AccessLevel Value="Private" />
+	<AccessLevel Value="Public" />
 </Publish>
