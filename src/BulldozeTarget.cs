@@ -10,5 +10,8 @@ namespace ImminentDomain
 
         // The building itself.
         public Entity m_Building;
+
+        // What the building is worth to its owners, before the player's price scale.
+        public int m_FairMarketPrice;
     }
 }

@@ -18,8 +18,6 @@ namespace ImminentDomain
         private EntityQuery m_PreviewQuery;
         private EntityQuery m_UnchangedPreviewQuery;
         private EntityQuery m_ToolErrorQuery;
-        private EntityQuery m_EconomyQuery;
-        private EntityQuery m_TimeSettingsQuery;
 
         // A preview of our own that carries the price of every building being built over.
         private Entity m_BuiltOverCostPreview;
@@ -41,11 +39,6 @@ namespace ImminentDomain
             m_ToolErrorQuery = GetEntityQuery(
                 ComponentType.ReadOnly<ToolErrorData>(),
                 ComponentType.ReadOnly<NotificationIconData>());
-            m_EconomyQuery = GetEntityQuery(ComponentType.ReadOnly<EconomyParameterData>());
-            m_TimeSettingsQuery = GetEntityQuery(ComponentType.ReadOnly<TimeSettingsData>());
-
-            RequireForUpdate(m_EconomyQuery);
-            RequireForUpdate(m_TimeSettingsQuery);
         }
 
         protected override void OnUpdate()
@@ -66,20 +59,24 @@ namespace ImminentDomain
                 return;
             }
 
-            bool isBuildingOver = HasBuiltOverTargets(targets);
             bool costChanged = false;
-            if (isBuildingOver && !hasCostPreview)
+            bool isBuildingOver = false;
+            int builtOverCost = 0;
+            foreach (BulldozeTarget target in targets)
             {
-                m_BuiltOverCostPreview = CreateCostPreview();
-            }
-            else if (!isBuildingOver && hasCostPreview)
-            {
-                EntityManager.DestroyEntity(m_BuiltOverCostPreview);
-                m_BuiltOverCostPreview = Entity.Null;
-                costChanged = true;
+                int cost = GetCost(target);
+                if (target.m_Preview == Entity.Null)
+                {
+                    isBuildingOver = true;
+                    builtOverCost += cost;
+                }
+                else
+                {
+                    costChanged |= SetCost(target.m_Preview, cost);
+                }
             }
 
-            costChanged |= UpdateCosts(targets);
+            costChanged |= SetBuiltOverCost(isBuildingOver, builtOverCost);
 
             /*
                 The game only checks whether the city can afford previews that were updated this frame.
@@ -94,17 +91,28 @@ namespace ImminentDomain
             }
         }
 
-        private static bool HasBuiltOverTargets(NativeArray<BulldozeTarget>.ReadOnly targets)
+        // Keeps a preview carrying the price of built-over buildings only while there are some, and returns whether it changed.
+        private bool SetBuiltOverCost(bool isBuildingOver, int cost)
         {
-            foreach (BulldozeTarget target in targets)
+            if (!isBuildingOver)
             {
-                if (target.m_Preview == Entity.Null)
+                if (m_BuiltOverCostPreview == Entity.Null)
                 {
-                    return true;
+                    return false;
                 }
+
+                EntityManager.DestroyEntity(m_BuiltOverCostPreview);
+                m_BuiltOverCostPreview = Entity.Null;
+
+                return true;
             }
 
-            return false;
+            if (m_BuiltOverCostPreview == Entity.Null)
+            {
+                m_BuiltOverCostPreview = CreateCostPreview();
+            }
+
+            return SetCost(m_BuiltOverCostPreview, cost);
         }
 
         private Entity CreateCostPreview()
@@ -148,35 +156,6 @@ namespace ImminentDomain
             }
         }
 
-        // Returns whether any cost is different from before.
-        private bool UpdateCosts(NativeArray<BulldozeTarget>.ReadOnly targets)
-        {
-            bool costChanged = false;
-            int builtOverCost = 0;
-            EconomyParameterData economy = m_EconomyQuery.GetSingleton<EconomyParameterData>();
-            int daysPerYear = m_TimeSettingsQuery.GetSingleton<TimeSettingsData>().m_DaysPerYear;
-
-            foreach (BulldozeTarget target in targets)
-            {
-                int cost = GetCost(target.m_Building, economy, daysPerYear);
-                if (target.m_Preview == Entity.Null)
-                {
-                    builtOverCost += cost;
-                }
-                else
-                {
-                    costChanged |= SetCost(target.m_Preview, cost);
-                }
-            }
-
-            if (m_BuiltOverCostPreview != Entity.Null)
-            {
-                costChanged |= SetCost(m_BuiltOverCostPreview, builtOverCost);
-            }
-
-            return costChanged;
-        }
-
         // Returns whether the cost is different from before.
         private bool SetCost(Entity preview, int cost)
         {
@@ -192,16 +171,14 @@ namespace ImminentDomain
             return true;
         }
 
-        private int GetCost(Entity building, EconomyParameterData economy, int daysPerYear)
+        private int GetCost(BulldozeTarget target)
         {
             if (m_BulldozeTargetSystem.Mode == BulldozeMode.ImminentDomain)
             {
                 return Mod.Settings.ImminentDomainFee;
             }
 
-            int price = PropertyValuation.GetFairMarketPrice(EntityManager, building, economy, daysPerYear);
-
-            return (int)Math.Round(price * (Mod.Settings.FairMarketPricePercent / 100.0));
+            return (int)Math.Round(target.m_FairMarketPrice * (Mod.Settings.FairMarketPricePercent / 100.0));
         }
     }
 }

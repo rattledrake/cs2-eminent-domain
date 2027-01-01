@@ -1,18 +1,21 @@
 using Game;
 using Game.Buildings;
 using Game.Common;
+using Game.Prefabs;
 using Game.Tools;
 using Unity.Collections;
 using Unity.Entities;
 
 namespace ImminentDomain
 {
-    // Finds the private buildings about to be demolished, once a frame, for the other systems to share.
+    // Finds the private buildings about to be demolished and what they are worth, once a frame, for the other systems to share.
     public partial class BulldozeTargetSystem : GameSystemBase
     {
         private BulldozeModeSystem m_BulldozeModeSystem;
         private EntityQuery m_BuildingPreviewQuery;
         private EntityQuery m_BuiltOverBuildingQuery;
+        private EntityQuery m_EconomyQuery;
+        private EntityQuery m_TimeSettingsQuery;
         private NativeList<BulldozeTarget> m_Targets;
 
         // The mode in effect when the targets were found, which is the one they are priced and paid for at.
@@ -35,6 +38,8 @@ namespace ImminentDomain
                 ComponentType.ReadOnly<Building>(),
                 ComponentType.Exclude<Temp>(),
                 ComponentType.Exclude<Deleted>());
+            m_EconomyQuery = GetEntityQuery(ComponentType.ReadOnly<EconomyParameterData>());
+            m_TimeSettingsQuery = GetEntityQuery(ComponentType.ReadOnly<TimeSettingsData>());
             m_Targets = new NativeList<BulldozeTarget>(Allocator.Persistent);
         }
 
@@ -50,7 +55,9 @@ namespace ImminentDomain
             m_Targets.Clear();
             Mode = m_BulldozeModeSystem.ActiveMode;
 
-            if (!m_BulldozeModeSystem.IsUsingTool)
+            if (!m_BulldozeModeSystem.IsUsingTool
+                || !m_EconomyQuery.TryGetSingleton(out EconomyParameterData economy)
+                || !m_TimeSettingsQuery.TryGetSingleton(out TimeSettingsData timeSettings))
             {
                 return;
             }
@@ -58,7 +65,7 @@ namespace ImminentDomain
             bool hasPreviews = m_BulldozeModeSystem.IsBulldozing && !m_BuildingPreviewQuery.IsEmptyIgnoreFilter;
             if (hasPreviews)
             {
-                AddBulldozedBuildings();
+                AddBulldozedBuildings(economy, timeSettings.m_DaysPerYear);
             }
 
             /*
@@ -67,11 +74,11 @@ namespace ImminentDomain
             */
             if (!m_BuiltOverBuildingQuery.IsEmptyIgnoreFilter)
             {
-                AddBuiltOverBuildings();
+                AddBuiltOverBuildings(economy, timeSettings.m_DaysPerYear);
             }
         }
 
-        private void AddBulldozedBuildings()
+        private void AddBulldozedBuildings(EconomyParameterData economy, int daysPerYear)
         {
             using NativeArray<Entity> previews = m_BuildingPreviewQuery.ToEntityArray(Allocator.Temp);
             using NativeArray<Temp> temps = m_BuildingPreviewQuery.ToComponentDataArray<Temp>(Allocator.Temp);
@@ -79,21 +86,31 @@ namespace ImminentDomain
             {
                 if (PrivateProperty.IsBeingBulldozed(EntityManager, temps[i]))
                 {
-                    m_Targets.Add(new BulldozeTarget { m_Preview = previews[i], m_Building = temps[i].m_Original });
+                    AddTarget(previews[i], temps[i].m_Original, economy, daysPerYear);
                 }
             }
         }
 
-        private void AddBuiltOverBuildings()
+        private void AddBuiltOverBuildings(EconomyParameterData economy, int daysPerYear)
         {
             using NativeArray<Entity> buildings = m_BuiltOverBuildingQuery.ToEntityArray(Allocator.Temp);
             foreach (Entity building in buildings)
             {
                 if (PrivateProperty.IsPrivate(EntityManager, building))
                 {
-                    m_Targets.Add(new BulldozeTarget { m_Preview = Entity.Null, m_Building = building });
+                    AddTarget(Entity.Null, building, economy, daysPerYear);
                 }
             }
+        }
+
+        private void AddTarget(Entity preview, Entity building, EconomyParameterData economy, int daysPerYear)
+        {
+            m_Targets.Add(new BulldozeTarget
+            {
+                m_Preview = preview,
+                m_Building = building,
+                m_FairMarketPrice = PropertyValuation.GetFairMarketPrice(EntityManager, building, economy, daysPerYear),
+            });
         }
     }
 }

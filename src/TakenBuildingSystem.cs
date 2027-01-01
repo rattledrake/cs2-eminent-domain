@@ -5,7 +5,6 @@ namespace ImminentDomain
     // Changes the city's mood when a demolition of private buildings goes through.
     public partial class TakenBuildingSystem : GameSystemBase
     {
-        private BulldozeModeSystem m_BulldozeModeSystem;
         private BulldozeTargetSystem m_BulldozeTargetSystem;
         private PublicAngerSystem m_PublicAngerSystem;
 
@@ -13,7 +12,6 @@ namespace ImminentDomain
         {
             base.OnCreate();
 
-            m_BulldozeModeSystem = World.GetOrCreateSystemManaged<BulldozeModeSystem>();
             m_BulldozeTargetSystem = World.GetOrCreateSystemManaged<BulldozeTargetSystem>();
             m_PublicAngerSystem = World.GetOrCreateSystemManaged<PublicAngerSystem>();
         }
@@ -21,8 +19,7 @@ namespace ImminentDomain
         protected override void OnUpdate()
         {
             int buildingCount = m_BulldozeTargetSystem.Targets.Length;
-            bool hasTargets = m_BulldozeModeSystem.IsUsingTool && buildingCount > 0;
-            if (!hasTargets)
+            if (buildingCount == 0)
             {
                 return;
             }

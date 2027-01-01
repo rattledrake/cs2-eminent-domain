@@ -1,9 +1,7 @@
-using Game.Prefabs;
 using Game.UI;
 using Game.UI.Localization;
 using Game.UI.Tooltip;
 using Unity.Collections;
-using Unity.Entities;
 
 namespace ImminentDomain
 {
@@ -14,8 +12,6 @@ namespace ImminentDomain
         public const string kBreakdownLocaleID = "ImminentDomain.PRICE_BREAKDOWN";
 
         private BulldozeTargetSystem m_BulldozeTargetSystem;
-        private EntityQuery m_EconomyQuery;
-        private EntityQuery m_TimeSettingsQuery;
         private StringTooltip m_Tooltip;
 
         protected override void OnCreate()
@@ -23,17 +19,12 @@ namespace ImminentDomain
             base.OnCreate();
 
             m_BulldozeTargetSystem = World.GetOrCreateSystemManaged<BulldozeTargetSystem>();
-            m_EconomyQuery = GetEntityQuery(ComponentType.ReadOnly<EconomyParameterData>());
-            m_TimeSettingsQuery = GetEntityQuery(ComponentType.ReadOnly<TimeSettingsData>());
 
             m_Tooltip = new StringTooltip
             {
                 path = "imminentDomainPriceBreakdown",
                 color = TooltipColor.Info,
             };
-
-            RequireForUpdate(m_EconomyQuery);
-            RequireForUpdate(m_TimeSettingsQuery);
         }
 
         protected override void OnUpdate()
@@ -51,13 +42,7 @@ namespace ImminentDomain
                 return;
             }
 
-            int yearlyRent = PropertyValuation.GetFairMarketPrice(
-                EntityManager,
-                targets[0].m_Building,
-                m_EconomyQuery.GetSingleton<EconomyParameterData>(),
-                m_TimeSettingsQuery.GetSingleton<TimeSettingsData>().m_DaysPerYear);
-
-            m_Tooltip.value = GetText(yearlyRent);
+            m_Tooltip.value = GetText(targets[0].m_FairMarketPrice);
             AddMouseTooltip(m_Tooltip);
         }
 
