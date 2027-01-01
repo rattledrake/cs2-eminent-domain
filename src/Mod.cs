@@ -17,7 +17,7 @@ namespace ImminentDomain
         public static ILog log = LogManager.GetLogger(nameof(ImminentDomain)).SetShowsErrorsInUI(false);
 
         // The mod's version, as set in the csproj.
-        public static string Version => Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
+        public static string Version { get; } = Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
 
         // The player's settings, available once the mod has loaded.
         public static Setting Settings { get; private set; }
@@ -34,6 +34,7 @@ namespace ImminentDomain
             AssetDatabase.global.LoadSettings(nameof(ImminentDomain), Settings, new Setting(this));
 
             updateSystem.UpdateAt<BulldozeModeSystem>(SystemUpdatePhase.ToolUpdate);
+            updateSystem.UpdateBefore<BulldozeTargetSystem, BulldozeCostSystem>(SystemUpdatePhase.ModificationEnd);
             updateSystem.UpdateBefore<BulldozeCostSystem, ValidationSystem>(SystemUpdatePhase.ModificationEnd);
             updateSystem.UpdateBefore<TakenBuildingSystem, ToolApplySystem>(SystemUpdatePhase.ApplyTool);
             updateSystem.UpdateAfter<FairMarketFeedbackSystem, ToolFeedbackSystem>(SystemUpdatePhase.PostTool);

@@ -1,7 +1,4 @@
-using Game.Buildings;
-using Game.Common;
 using Game.Prefabs;
-using Game.Tools;
 using Game.UI;
 using Game.UI.Localization;
 using Game.UI.Tooltip;
@@ -16,8 +13,7 @@ namespace ImminentDomain
         // Text id for the breakdown, one line for each number the price is multiplied from.
         public const string kBreakdownLocaleID = "ImminentDomain.PRICE_BREAKDOWN";
 
-        private BulldozeModeSystem m_BulldozeModeSystem;
-        private EntityQuery m_PreviewQuery;
+        private BulldozeTargetSystem m_BulldozeTargetSystem;
         private EntityQuery m_EconomyQuery;
         private EntityQuery m_TimeSettingsQuery;
         private StringTooltip m_Tooltip;
@@ -26,11 +22,7 @@ namespace ImminentDomain
         {
             base.OnCreate();
 
-            m_BulldozeModeSystem = World.GetOrCreateSystemManaged<BulldozeModeSystem>();
-            m_PreviewQuery = GetEntityQuery(
-                ComponentType.ReadOnly<Temp>(),
-                ComponentType.ReadOnly<Building>(),
-                ComponentType.Exclude<Deleted>());
+            m_BulldozeTargetSystem = World.GetOrCreateSystemManaged<BulldozeTargetSystem>();
             m_EconomyQuery = GetEntityQuery(ComponentType.ReadOnly<EconomyParameterData>());
             m_TimeSettingsQuery = GetEntityQuery(ComponentType.ReadOnly<TimeSettingsData>());
 
@@ -40,63 +32,33 @@ namespace ImminentDomain
                 color = TooltipColor.Info,
             };
 
-            RequireForUpdate(m_PreviewQuery);
             RequireForUpdate(m_EconomyQuery);
             RequireForUpdate(m_TimeSettingsQuery);
         }
 
         protected override void OnUpdate()
         {
+            /*
+                With more than one building targeted, no single set of numbers explains the total,
+                so the breakdown is only shown for one.
+            */
+            NativeArray<BulldozeTarget>.ReadOnly targets = m_BulldozeTargetSystem.Targets;
             bool shouldShow = Mod.Settings.ShowPriceBreakdown
-                && m_BulldozeModeSystem.IsBulldozing
-                && m_BulldozeModeSystem.ActiveMode == BulldozeMode.FairMarket;
+                && m_BulldozeTargetSystem.Mode == BulldozeMode.FairMarket
+                && targets.Length == 1;
             if (!shouldShow)
-            {
-                return;
-            }
-
-            Entity building = GetOnlyBuildingBeingBulldozed();
-            if (building == Entity.Null)
             {
                 return;
             }
 
             int yearlyRent = PropertyValuation.GetFairMarketPrice(
                 EntityManager,
-                building,
+                targets[0].m_Building,
                 m_EconomyQuery.GetSingleton<EconomyParameterData>(),
                 m_TimeSettingsQuery.GetSingleton<TimeSettingsData>().m_DaysPerYear);
 
             m_Tooltip.value = GetText(yearlyRent);
             AddMouseTooltip(m_Tooltip);
-        }
-
-        // The building in the only private demolition preview, or nothing when there are none or several.
-        private Entity GetOnlyBuildingBeingBulldozed()
-        {
-            /*
-                With more than one building targeted, no single set of numbers explains the total,
-                so the breakdown is only shown for one.
-            */
-            Entity building = Entity.Null;
-
-            using NativeArray<Temp> previews = m_PreviewQuery.ToComponentDataArray<Temp>(Allocator.Temp);
-            foreach (Temp preview in previews)
-            {
-                if (!PrivateProperty.IsBeingBulldozed(EntityManager, preview))
-                {
-                    continue;
-                }
-
-                if (building != Entity.Null)
-                {
-                    return Entity.Null;
-                }
-
-                building = preview.m_Original;
-            }
-
-            return building;
         }
 
         private static LocalizedString GetText(int yearlyRent)

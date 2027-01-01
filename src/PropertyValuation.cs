@@ -1,4 +1,5 @@
 using System;
+using Colossal.Entities;
 using Game.Buildings;
 using Game.Net;
 using Game.Prefabs;
@@ -21,19 +22,11 @@ namespace ImminentDomain
             int daysPerYear)
         {
             Entity prefab = entityManager.GetComponentData<PrefabRef>(building).m_Prefab;
-            int dailyRent = 0;
+            int dailyRent = GetDailyRent(entityManager, building, prefab, economy);
 
-            bool canHaveRent = entityManager.HasComponent<BuildingPropertyData>(prefab)
-                && entityManager.HasComponent<BuildingData>(prefab);
-            if (canHaveRent)
+            if (dailyRent <= 0 && entityManager.TryGetComponent(prefab, out ConsumptionData consumption))
             {
-                dailyRent = GetDailyRent(entityManager, building, prefab, economy);
-            }
-
-            bool shouldUseUpkeep = dailyRent <= 0 && entityManager.HasComponent<ConsumptionData>(prefab);
-            if (shouldUseUpkeep)
-            {
-                dailyRent = entityManager.GetComponentData<ConsumptionData>(prefab).m_Upkeep;
+                dailyRent = consumption.m_Upkeep;
             }
 
             return (int)Math.Min(kMaxPrice, (double)dailyRent * daysPerYear);
@@ -46,10 +39,11 @@ namespace ImminentDomain
             Entity prefab,
             EconomyParameterData economy)
         {
-            BuildingPropertyData property = entityManager.GetComponentData<BuildingPropertyData>(prefab);
-            BuildingData buildingData = entityManager.GetComponentData<BuildingData>(prefab);
-            SpawnableBuildingData spawnable = entityManager.GetComponentData<SpawnableBuildingData>(prefab);
-            Entity zone = spawnable.m_ZonePrefab;
+            if (!entityManager.TryGetComponent(prefab, out BuildingPropertyData property)
+                || !entityManager.TryGetComponent(prefab, out BuildingData buildingData))
+            {
+                return 0;
+            }
 
             int units = property.CountProperties();
             if (units <= 0)
@@ -57,11 +51,13 @@ namespace ImminentDomain
                 return 0;
             }
 
-            AreaType areaType = entityManager.HasComponent<ZoneData>(zone)
-                ? entityManager.GetComponentData<ZoneData>(zone).m_AreaType
+            SpawnableBuildingData spawnable = entityManager.GetComponentData<SpawnableBuildingData>(prefab);
+            Entity zone = spawnable.m_ZonePrefab;
+            AreaType areaType = entityManager.TryGetComponent(zone, out ZoneData zoneData)
+                ? zoneData.m_AreaType
                 : AreaType.None;
-            bool ignoresLandValue = entityManager.HasComponent<ZonePropertiesData>(zone)
-                && entityManager.GetComponentData<ZonePropertiesData>(zone).m_IgnoreLandValue;
+            bool ignoresLandValue = entityManager.TryGetComponent(zone, out ZonePropertiesData zoneProperties)
+                && zoneProperties.m_IgnoreLandValue;
 
             int rentPerUnit = PropertyUtils.GetRentPricePerRenter(
                 property,
@@ -80,9 +76,7 @@ namespace ImminentDomain
         {
             Entity road = entityManager.GetComponentData<Building>(building).m_RoadEdge;
 
-            return entityManager.HasComponent<LandValue>(road)
-                ? entityManager.GetComponentData<LandValue>(road).m_LandValue
-                : 0f;
+            return entityManager.TryGetComponent(road, out LandValue landValue) ? landValue.m_LandValue : 0f;
         }
     }
 }

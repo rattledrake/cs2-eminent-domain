@@ -1,9 +1,5 @@
-using Game.Buildings;
-using Game.Common;
-using Game.Tools;
 using Game.UI.Localization;
 using Game.UI.Tooltip;
-using Unity.Entities;
 
 namespace ImminentDomain
 {
@@ -13,8 +9,7 @@ namespace ImminentDomain
         private const string kFairMarketIcon = "Media/Game/Icons/Happy.svg";
         private const string kImminentDomainIcon = "Media/Game/Icons/Sad.svg";
 
-        private BulldozeModeSystem m_BulldozeModeSystem;
-        private EntityQuery m_PreviewQuery;
+        private BulldozeTargetSystem m_BulldozeTargetSystem;
         private StringTooltip m_FairMarketTooltip;
         private StringTooltip m_ImminentDomainTooltip;
 
@@ -22,35 +17,20 @@ namespace ImminentDomain
         {
             base.OnCreate();
 
-            m_BulldozeModeSystem = World.GetOrCreateSystemManaged<BulldozeModeSystem>();
-            m_PreviewQuery = GetEntityQuery(
-                ComponentType.ReadOnly<Temp>(),
-                ComponentType.ReadOnly<Building>(),
-                ComponentType.Exclude<Deleted>());
+            m_BulldozeTargetSystem = World.GetOrCreateSystemManaged<BulldozeTargetSystem>();
 
             m_FairMarketTooltip = CreateTooltip(BulldozeMode.FairMarket, kFairMarketIcon, TooltipColor.Info);
             m_ImminentDomainTooltip = CreateTooltip(BulldozeMode.ImminentDomain, kImminentDomainIcon, TooltipColor.Warning);
-
-            RequireForUpdate(m_PreviewQuery);
         }
 
         protected override void OnUpdate()
         {
-            if (!m_BulldozeModeSystem.IsBulldozing)
+            if (m_BulldozeTargetSystem.Targets.Length == 0)
             {
                 return;
             }
 
-            int targetCount = PrivateProperty.CountBeingBulldozed(EntityManager, m_PreviewQuery);
-            if (targetCount > 0)
-            {
-                ShowMode();
-            }
-        }
-
-        private void ShowMode()
-        {
-            StringTooltip tooltip = m_BulldozeModeSystem.ActiveMode == BulldozeMode.FairMarket
+            StringTooltip tooltip = m_BulldozeTargetSystem.Mode == BulldozeMode.FairMarket
                 ? m_FairMarketTooltip
                 : m_ImminentDomainTooltip;
             AddMouseTooltip(tooltip);
