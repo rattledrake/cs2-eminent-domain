@@ -7,8 +7,6 @@ A Cities: Skylines II mod that puts a price on bulldozing private buildings.
 
 The bulldozer uses your default mode; hold a key to use the other. Both are set in Options.
 
-**Status:** empty project. The mod loads, but changes nothing yet.
-
 ## Building
 
 Needs the CS2 modding toolchain. Run from WSL:
