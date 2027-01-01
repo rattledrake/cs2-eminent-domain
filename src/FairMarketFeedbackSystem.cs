@@ -31,7 +31,7 @@ namespace ImminentDomain
 
         protected override void OnUpdate()
         {
-            bool wereBought = m_BulldozeModeSystem.IsBulldozing
+            bool wereBought = m_BulldozeModeSystem.IsUsingTool
                 && m_ToolSystem.applyMode == ApplyMode.Apply
                 && m_BulldozeTargetSystem.Mode == BulldozeMode.FairMarket
                 && m_BulldozeTargetSystem.Targets.Length > 0;

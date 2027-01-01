@@ -21,7 +21,7 @@ namespace ImminentDomain
         protected override void OnUpdate()
         {
             int buildingCount = m_BulldozeTargetSystem.Targets.Length;
-            bool hasTargets = m_BulldozeModeSystem.IsBulldozing && buildingCount > 0;
+            bool hasTargets = m_BulldozeModeSystem.IsUsingTool && buildingCount > 0;
             if (!hasTargets)
             {
                 return;

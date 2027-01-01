@@ -33,10 +33,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Enabled**: the mod sets what bulldozing private buildings costs, and how the city reacts.\n\n**Disabled**: bulldozing works the same as in the base game." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Default Mode" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "How the bulldozer takes private buildings when you are not holding the Swap Mode key.\n\n**Fair Market**: pay the owners what the property is worth.\n\n**Imminent Domain**: pay a small flat fee, but upset the whole city." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "How the city takes private buildings, by bulldozing them or building over them, when you are not holding the Swap Mode key.\n\n**Fair Market**: pay the owners what the property is worth.\n\n**Imminent Domain**: pay a small flat fee, but upset the whole city." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Swap Mode" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Hold this key while bulldozing to use the other mode." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Hold this key while bulldozing, or while building over private buildings, to use the other mode." },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Swap Bulldozing Mode" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Cap Penalty" },

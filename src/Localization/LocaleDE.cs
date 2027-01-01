@@ -33,10 +33,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Aktiviert**: Der Mod legt fest, was das Planieren privater Gebäude kostet und wie die Stadt darauf reagiert.\n\n**Deaktiviert**: Das Planieren funktioniert wie im Basisspiel." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Standardmodus" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Wie die Planierraupe private Gebäude übernimmt, solange du die Taste „Modus wechseln“ nicht hältst.\n\n**Marktwert**: Du zahlst den Eigentümern, was das Grundstück wert ist.\n\n**Enteignung**: Du zahlst eine kleine Pauschale, verärgerst aber die ganze Stadt." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Wie die Stadt private Gebäude durch Planieren oder Überbauen übernimmt, solange du die Taste „Modus wechseln“ nicht hältst.\n\n**Marktwert**: Du zahlst den Eigentümern, was das Grundstück wert ist.\n\n**Enteignung**: Du zahlst eine kleine Pauschale, verärgerst aber die ganze Stadt." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Modus wechseln" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Halte diese Taste beim Planieren, um den anderen Modus zu verwenden." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Halte diese Taste beim Planieren oder beim Überbauen privater Gebäude, um den anderen Modus zu verwenden." },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Planiermodus wechseln" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Verlust begrenzen" },

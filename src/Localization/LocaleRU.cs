@@ -33,10 +33,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Включено**: мод определяет, сколько стоит снос частных зданий и как на него реагирует город.\n\n**Выключено**: снос работает как в базовой игре." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Режим по умолчанию" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Как бульдозер изымает частные здания, если не удерживать клавишу «Сменить режим».\n\n**Рыночная цена**: заплатите владельцам столько, сколько стоит недвижимость.\n\n**Принудительное изъятие**: заплатите небольшую фиксированную сумму, но вызовите недовольство всего города." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Как город изымает частные здания при сносе или строительстве поверх них, если не удерживать клавишу «Сменить режим».\n\n**Рыночная цена**: заплатите владельцам столько, сколько стоит недвижимость.\n\n**Принудительное изъятие**: заплатите небольшую фиксированную сумму, но вызовите недовольство всего города." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Сменить режим" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Удерживайте эту клавишу при сносе, чтобы использовать другой режим." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Удерживайте эту клавишу при сносе или строительстве поверх частных зданий, чтобы использовать другой режим." },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Сменить режим сноса" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Ограничить штраф" },

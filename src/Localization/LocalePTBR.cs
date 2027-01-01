@@ -33,10 +33,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Habilitado**: o mod define quanto custa demolir edifícios privados e como a cidade reage.\n\n**Desabilitado**: a demolição funciona como no jogo base." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Modo padrão" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Como o buldôzer adquire edifícios privados quando você não está segurando a tecla Trocar modo.\n\n**Valor de mercado**: pague aos proprietários o que o imóvel vale.\n\n**Desapropriação**: pague uma pequena taxa fixa, mas desagrade a cidade inteira." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Como a cidade adquire edifícios privados, ao demoli-los ou construir sobre eles, quando você não está segurando a tecla Trocar modo.\n\n**Valor de mercado**: pague aos proprietários o que o imóvel vale.\n\n**Desapropriação**: pague uma pequena taxa fixa, mas desagrade a cidade inteira." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Trocar modo" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Segure esta tecla ao demolir para usar o outro modo." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Segure esta tecla ao demolir, ou ao construir sobre edifícios privados, para usar o outro modo." },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Trocar modo de demolição" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Limitar penalidade" },

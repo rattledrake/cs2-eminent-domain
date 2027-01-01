@@ -36,6 +36,8 @@ namespace ImminentDomain
             updateSystem.UpdateAt<BulldozeModeSystem>(SystemUpdatePhase.ToolUpdate);
             updateSystem.UpdateBefore<BulldozeTargetSystem, BulldozeCostSystem>(SystemUpdatePhase.ModificationEnd);
             updateSystem.UpdateBefore<BulldozeCostSystem, ValidationSystem>(SystemUpdatePhase.ModificationEnd);
+            updateSystem.UpdateBefore<BulldozeTargetSystem, BulldozeCostSystem>(SystemUpdatePhase.ApplyTool);
+            updateSystem.UpdateBefore<BulldozeCostSystem, TakenBuildingSystem>(SystemUpdatePhase.ApplyTool);
             updateSystem.UpdateBefore<TakenBuildingSystem, ToolApplySystem>(SystemUpdatePhase.ApplyTool);
             updateSystem.UpdateAfter<FairMarketFeedbackSystem, ToolFeedbackSystem>(SystemUpdatePhase.PostTool);
             updateSystem.UpdateAfter<PublicAngerSystem, CityModifierUpdateSystem>(SystemUpdatePhase.GameSimulation);

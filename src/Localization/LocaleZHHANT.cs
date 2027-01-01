@@ -33,10 +33,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**啟用**：由模組決定剷平私人建築的費用以及城市的反應。\n\n**停用**：剷平與基礎遊戲相同。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "預設模式" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "未按住「切換模式」鍵時，推土機徵收私人建築的方式。\n\n**市價**：按房產的價值向業主付款。\n\n**強制徵收**：只需支付少量固定費用，但會引起全城不滿。" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "未按住「切換模式」鍵時，透過剷平或在其上建造來徵收私人建築的方式。\n\n**市價**：按房產的價值向業主付款。\n\n**強制徵收**：只需支付少量固定費用，但會引起全城不滿。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "切換模式" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "剷平建築時按住此鍵，即可使用另一模式。" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "剷平建築或在私人建築上建造時按住此鍵，即可使用另一模式。" },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "切換剷平模式" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "限制懲罰" },

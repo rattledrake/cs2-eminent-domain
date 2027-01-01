@@ -33,10 +33,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Włączony**: mod ustala koszt wyburzania prywatnych budynków i reakcję miasta.\n\n**Wyłączony**: wyburzanie działa jak w podstawowej grze." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Tryb domyślny" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Jak buldożer przejmuje prywatne budynki, gdy nie przytrzymujesz klawisza Zmień tryb.\n\n**Wartość rynkowa**: zapłać właścicielom tyle, ile warta jest nieruchomość.\n\n**Wywłaszczenie**: zapłać niewielką stałą opłatę, ale rozgniewaj całe miasto." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Jak miasto przejmuje prywatne budynki, wyburzając je lub budując na ich miejscu, gdy nie przytrzymujesz klawisza Zmień tryb.\n\n**Wartość rynkowa**: zapłać właścicielom tyle, ile warta jest nieruchomość.\n\n**Wywłaszczenie**: zapłać niewielką stałą opłatę, ale rozgniewaj całe miasto." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Zmień tryb" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Przytrzymaj ten klawisz podczas wyburzania, aby użyć drugiego trybu." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Przytrzymaj ten klawisz podczas wyburzania lub budowania na miejscu prywatnych budynków, aby użyć drugiego trybu." },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Zmień tryb wyburzania" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Ogranicz karę" },

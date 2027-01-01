@@ -33,10 +33,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**Attivata**: la mod decide quanto costa demolire gli edifici privati e come reagisce la città.\n\n**Disattivata**: la demolizione funziona come nel gioco base." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "Modalità predefinita" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Come acquisisci gli edifici privati da demolire quando non tieni premuto il tasto Cambia modalità.\n\n**Valore di mercato**: paga ai proprietari quanto vale l'immobile.\n\n**Esproprio**: paga una piccola tariffa fissa, ma scontenta l'intera città." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "Come acquisisci gli edifici privati, demolendoli o costruendoci sopra, quando non tieni premuto il tasto Cambia modalità.\n\n**Valore di mercato**: paga ai proprietari quanto vale l'immobile.\n\n**Esproprio**: paga una piccola tariffa fissa, ma scontenta l'intera città." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "Cambia modalità" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Tieni premuto questo tasto durante la demolizione per usare l'altra modalità." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "Tieni premuto questo tasto durante la demolizione, o mentre costruisci sopra edifici privati, per usare l'altra modalità." },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "Cambia modalità di demolizione" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "Limita penalità" },

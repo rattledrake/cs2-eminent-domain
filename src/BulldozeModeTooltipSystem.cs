@@ -3,7 +3,7 @@ using Game.UI.Tooltip;
 
 namespace ImminentDomain
 {
-    // Shows the active mode at the cursor while the bulldozer points at a private building.
+    // Shows the active mode at the cursor while a tool is about to demolish a private building.
     public partial class BulldozeModeTooltipSystem : TooltipSystemBase
     {
         private const string kFairMarketIcon = "Media/Game/Icons/Happy.svg";

@@ -97,11 +97,11 @@ namespace ImminentDomain
         [SettingsUISection(kTabGeneral, kSectionDefault)]
         public bool EnableMod { get; set; }
 
-        // The mode the bulldozer uses while the swap key is not held.
+        // The mode used for private buildings while the swap key is not held.
         [SettingsUISection(kTabGeneral, kSectionControls)]
         public BulldozeMode DefaultMode { get; set; }
 
-        // Held while bulldozing to use the mode that is not the default.
+        // Held while bulldozing or building over private buildings to use the mode that is not the default.
         [SettingsUIKeyboardBinding(BindingKeyboard.N, kSwapModeAction)]
         [SettingsUISection(kTabGeneral, kSectionControls)]
         public ProxyBinding SwapModeKey { get; set; }

@@ -33,10 +33,10 @@ namespace ImminentDomain
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.EnableMod)), "**有効**：民間の建物を撤去する費用と都市の反応をMODが決めます。\n\n**無効**：撤去はベースゲームと同じように動作します。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DefaultMode)), "既定のモード" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "「モード切替」キーを押していないときに、民間の建物を取得する方法です。\n\n**市場価格**：所有者に物件の価値に見合う金額を支払います。\n\n**強制収用**：少額の定額料金で済みますが、都市全体の不満を招きます。" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DefaultMode)), "「モード切替」キーを押していないときに、撤去や上への建設で民間の建物を取得する方法です。\n\n**市場価格**：所有者に物件の価値に見合う金額を支払います。\n\n**強制収用**：少額の定額料金で済みますが、都市全体の不満を招きます。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.SwapModeKey)), "モード切替" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "撤去中にこのキーを押し続けると、もう一方のモードを使用します。" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.SwapModeKey)), "撤去中、または民間の建物の上に建設するときにこのキーを押し続けると、もう一方のモードを使用します。" },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kSwapModeAction), "撤去モードを切替" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.CapImminentDomainPenalty)), "ペナルティを制限" },
