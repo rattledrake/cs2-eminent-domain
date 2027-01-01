@@ -39,16 +39,24 @@ namespace ImminentDomain
             return kUpdateInterval;
         }
 
-        // Angers the city over buildings that were just taken.
+        // Angers the city over buildings that were just taken, using up any goodwill first.
         public void AddTakenBuildings(int buildingCount)
         {
-            Anger = CapAnger(Anger + buildingCount * Mod.Settings.ImminentDomainPenalty);
+            float penalty = buildingCount * Mod.Settings.ImminentDomainPenalty;
+            float forgiven = math.min(Goodwill, penalty);
+
+            Goodwill -= forgiven;
+            Anger = CapAnger(Anger + penalty - forgiven);
         }
 
-        // Pleases the city over buildings that were just bought for more than they are worth.
+        // Pleases the city over buildings that were just bought for more than they are worth, easing any anger first.
         public void AddGenerousPurchases(int buildingCount)
         {
-            Goodwill = CapGoodwill(Goodwill + buildingCount * Mod.Settings.GenerousOfferBonus);
+            float bonus = buildingCount * Mod.Settings.GenerousOfferBonus;
+            float forgiven = math.min(Anger, bonus);
+
+            Anger -= forgiven;
+            Goodwill = CapGoodwill(Goodwill + bonus - forgiven);
         }
 
         // Saves the city's mood with the city.
